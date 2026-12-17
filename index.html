@@ -1,0 +1,3207 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+  .rt2-home-root {
+    --primary: #1155CC;
+    --primary-dark: #062566;
+    --card-bg: #ffffff;
+    --card-sub-bg: #f8fafc;
+    --text-main: #0f172a;
+    --text-body: #334155;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --row-tint: #eff5ff;
+    --tint-border: #bfdbfe;
+    --deboss-bg: #e2e8f0;
+    --deboss-border: #cbd5e1;
+    --deboss-text: #475569;
+    --deboss-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.14), 0 1px 0 rgba(255, 255, 255, 0.95);
+    --deboss-text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    --card-shadow: 0 8px 22px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+    --spacer-line: #cbd5e1;
+    --ag-meta-bg: #475569;
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+    font-family: 'Poppins', sans-serif;
+    background: transparent;
+    color: var(--text-main);
+    line-height: 1.5;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 4px 0 16px;
+    box-sizing: border-box;
+    transition: color 0.2s ease;
+  }
+
+  .rt2-home-root *,
+  .rt2-home-root *::before,
+  .rt2-home-root *::after {
+    box-sizing: border-box;
+  }
+
+  .rt2-home-root svg,
+  .rt2-home-modal-layer svg,
+  .rt2-lpk-zoom-layer svg {
+    max-width: 24px;
+    max-height: 24px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .rt2-home-root,
+    .rt2-home-modal-layer,
+    .rt2-lpk-zoom-layer {
+      --card-bg: #141414;
+      --card-sub-bg: #1c1c1c;
+      --text-main: #f5f5f5;
+      --text-body: #e5e5e5;
+      --text-muted: #a3a3a3;
+      --border-color: #2e2e2e;
+      --row-tint: #1b2436;
+      --tint-border: #2a3a59;
+      --deboss-bg: #171717;
+      --deboss-border: #2a2a2a;
+      --deboss-text: #e5e5e5;
+      --deboss-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.07);
+      --deboss-text-shadow: 0 1px 1px rgba(0, 0, 0, 0.9);
+      --card-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.45);
+      --spacer-line: #2e2e2e;
+      --ag-meta-bg: #262626;
+      --modal-bg: #141414;
+      --modal-sub-bg: #1c1c1c;
+      --modal-border: #383838;
+    }
+    .rt2-home-footer img { filter: invert(0.88) hue-rotate(180deg); }
+    .rt2-status-badge { background: #1f1f1f; border: 1px solid #383838; }
+    .rt2-status-badge.done { color: #4ade80; }
+    .rt2-status-badge.upcoming { color: #f87171; }
+    .rt2-status-badge.today { color: #fbbf24; }
+    .rt2-status-badge.ongoing { color: #f87171; }
+    .rt2-btn-wa-pill { background: #143622 !important; color: #4ade80 !important; border: 1px solid #1f5435 !important; }
+    .rt2-btn-wa-pill:hover { background: #1a472d !important; }
+    .rt2-btn-cal-pill { background: #2d1b4e !important; color: #c4b5fd !important; border: 1px solid #4c1d95 !important; }
+    .rt2-btn-cal-pill:hover { background: #3b2366 !important; color: #ffffff !important; }
+    .rt2-btn-hasil-pill { background: #1e3a8a !important; color: #93c5fd !important; border: 1px solid #3b82f6 !important; }
+    .rt2-btn-hasil-pill:hover { background: #1d4ed8 !important; color: #ffffff !important; }
+    .rt2-lpk-card-title, .rt2-lpk-prod-price, .rt2-lpk-zoom-price { color: #60a5fa !important; }
+    .rt2-lpk-card-wa { color: #4ade80 !important; }
+    .rt2-lpk-badge-chip, .rt2-lpk-etalase-count { background: #1e293b !important; color: #93c5fd !important; border-color: #334155 !important; }
+  }
+
+  html.dark .rt2-home-root,
+  body.dark .rt2-home-root,
+  html.dark-mode .rt2-home-root,
+  body.dark-mode .rt2-home-root,
+  [data-theme="dark"] .rt2-home-root,
+  html.dark .rt2-home-modal-layer,
+  body.dark .rt2-home-modal-layer,
+  [data-theme="dark"] .rt2-home-modal-layer,
+  html.dark .rt2-lpk-zoom-layer,
+  body.dark .rt2-lpk-zoom-layer,
+  [data-theme="dark"] .rt2-lpk-zoom-layer {
+    --card-bg: #141414;
+    --card-sub-bg: #1c1c1c;
+    --text-main: #f5f5f5;
+    --text-body: #e5e5e5;
+    --text-muted: #a3a3a3;
+    --border-color: #2e2e2e;
+    --row-tint: #1b2436;
+    --tint-border: #2a3a59;
+    --deboss-bg: #171717;
+    --deboss-border: #2a2a2a;
+    --deboss-text: #e5e5e5;
+    --deboss-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.07);
+    --deboss-text-shadow: 0 1px 1px rgba(0, 0, 0, 0.9);
+    --card-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.45);
+    --spacer-line: #2e2e2e;
+    --ag-meta-bg: #262626;
+    --modal-bg: #141414;
+    --modal-sub-bg: #1c1c1c;
+    --modal-border: #383838;
+  }
+  html.dark .rt2-status-badge, body.dark .rt2-status-badge, [data-theme="dark"] .rt2-status-badge {
+    background: #1f1f1f; border: 1px solid #383838;
+  }
+  html.dark .rt2-status-badge.upcoming, body.dark .rt2-status-badge.upcoming, [data-theme="dark"] .rt2-status-badge.upcoming {
+    color: #f87171;
+  }
+  html.dark .rt2-btn-wa-pill, body.dark .rt2-btn-wa-pill, [data-theme="dark"] .rt2-btn-wa-pill {
+    background: #143622 !important; color: #4ade80 !important; border: 1px solid #1f5435 !important;
+  }
+  html.dark .rt2-btn-cal-pill, body.dark .rt2-btn-cal-pill, [data-theme="dark"] .rt2-btn-cal-pill {
+    background: #2d1b4e !important; color: #c4b5fd !important; border: 1px solid #4c1d95 !important;
+  }
+  html.dark .rt2-btn-hasil-pill, body.dark .rt2-btn-hasil-pill, [data-theme="dark"] .rt2-btn-hasil-pill {
+    background: #1e3a8a !important; color: #93c5fd !important; border: 1px solid #3b82f6 !important;
+  }
+  html.dark .rt2-lpk-card-title, body.dark .rt2-lpk-card-title, [data-theme="dark"] .rt2-lpk-card-title,
+  html.dark .rt2-lpk-prod-price, body.dark .rt2-lpk-prod-price, [data-theme="dark"] .rt2-lpk-prod-price,
+  html.dark .rt2-lpk-zoom-price, body.dark .rt2-lpk-zoom-price, [data-theme="dark"] .rt2-lpk-zoom-price {
+    color: #60a5fa !important;
+  }
+  html.dark .rt2-lpk-card-wa, body.dark .rt2-lpk-card-wa, [data-theme="dark"] .rt2-lpk-card-wa {
+    color: #4ade80 !important;
+  }
+  html.dark .rt2-lpk-badge-chip, body.dark .rt2-lpk-badge-chip, [data-theme="dark"] .rt2-lpk-badge-chip,
+  html.dark .rt2-lpk-etalase-count, body.dark .rt2-lpk-etalase-count, [data-theme="dark"] .rt2-lpk-etalase-count {
+    background: #1e293b !important; color: #93c5fd !important; border-color: #334155 !important;
+  }
+  html.dark .rt2-home-footer img, body.dark .rt2-home-footer img,
+  html.dark-mode .rt2-home-footer img, body.dark-mode .rt2-home-footer img,
+  [data-theme="dark"] .rt2-home-footer img {
+    filter: invert(0.88) hue-rotate(180deg);
+  }
+
+  .rt2-home-spacer {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent 0%, var(--spacer-line) 50%, transparent 100%);
+    margin: 18px 0;
+  }
+  .rt2-mobile-slider-spacer { display: none; }
+
+  /* =====================================================================
+     1 & 2. BARIS ATAS: SLIDER POSTER (Kiri) & KOTAK SALDO (Kanan)
+     ===================================================================== */
+  .rt2-top-2grid {
+    display: grid;
+    grid-template-columns: 0.68fr 1.32fr;
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .rt2-slider-box-rel {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .rt2-media-track {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    width: 100%;
+    scrollbar-width: none;
+  }
+  .rt2-media-track::-webkit-scrollbar { display: none; }
+
+  .rt2-media-skeleton {
+    flex: 0 0 100%;
+    height: 152px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #1155CC 0%, #063E9E 100%);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.74rem;
+    font-weight: 500;
+  }
+
+  .rt2-media-only-item {
+    flex: 0 0 100%;
+    height: 152px;
+    border-radius: 16px;
+    overflow: hidden;
+    scroll-snap-align: center;
+    position: relative;
+    cursor: pointer;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+  }
+  .rt2-media-only-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s var(--ease-smooth);
+  }
+  .rt2-media-only-item:hover img { transform: scale(1.03); }
+
+  .rt2-play-pill {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.82);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+    transition: transform 0.2s var(--ease-smooth), background 0.2s ease;
+  }
+  .rt2-media-only-item:hover .rt2-play-pill,
+  .rt2-berita-med-card:hover .rt2-play-pill {
+    transform: scale(1.1);
+    background: var(--primary);
+  }
+
+  .rt2-slide-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 8;
+    transition: all 0.2s var(--ease-smooth);
+  }
+  .rt2-slide-nav:hover {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+  .rt2-slide-nav.prev { left: 6px; }
+  .rt2-slide-nav.next { right: 6px; }
+  .rt2-slide-nav.grid-nav.prev { left: -12px; }
+  .rt2-slide-nav.grid-nav.next { right: -12px; }
+  .rt2-slide-nav svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.4; fill: none; }
+
+  /* =====================================================================
+     KOTAK SALDO & CUACA BMKG
+     ===================================================================== */
+  .rt2-saldo-clean-card {
+    width: 100%;
+    min-height: 152px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #1155CC 0%, #063E9E 58%, #04286b 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 24px rgba(6, 62, 158, 0.26), 0 2px 6px rgba(15, 23, 42, 0.14);
+    color: #ffffff;
+    padding: 13px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: stretch;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    transition: transform 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth);
+  }
+  .rt2-saldo-clean-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(6, 62, 158, 0.34), 0 4px 10px rgba(15, 23, 42, 0.18);
+  }
+
+  .rt2-wx-clean-btn {
+    background: transparent;
+    border: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 2px 14px 2px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+    text-align: left;
+    color: #ffffff;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    min-width: 0;
+    transition: opacity 0.2s ease, transform 0.2s var(--ease-smooth);
+  }
+  .rt2-wx-clean-btn:hover { opacity: 0.92; transform: translateX(1px); }
+  .rt2-wx-clean-btn:active { transform: scale(0.985); }
+
+  .rt2-wx-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.62rem;
+    font-weight: 500;
+    color: #bae6fd;
+  }
+  .rt2-wx-head svg { width: 11px; height: 11px; stroke: #bae6fd; stroke-width: 2.3; fill: none; flex-shrink: 0; }
+  .rt2-wx-mid { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+  .rt2-wx-emoji { font-size: 1.5rem; line-height: 1; flex-shrink: 0; }
+  .rt2-wx-temp-box { display: flex; flex-direction: column; min-width: 0; }
+  .rt2-wx-temp { font-size: 1.89rem; font-weight: 500; color: #ffffff; line-height: 1.15; }
+  .rt2-wx-desc { font-size: 0.67rem; font-weight: 400; color: #e0f2fe; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rt2-wx-loc {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: #dbeafe;
+    min-width: 0;
+  }
+  .rt2-wx-loc svg { width: 12px; height: 12px; stroke: #a3e635; stroke-width: 2.2; fill: none; flex-shrink: 0; }
+  .rt2-wx-loc span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .rt2-saldo-right-pane {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    text-align: right;
+    min-width: 0;
+    padding-left: 14px;
+  }
+  .rt2-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 1.5px 7px;
+    border-radius: 99px;
+    font-size: 0.54rem;
+    font-weight: 500;
+    color: #e0f2fe;
+    line-height: 1.3;
+  }
+  .rt2-live-green-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #a3e635;
+    box-shadow: 0 0 6px #a3e635;
+    display: inline-block;
+    animation: rt2HomePulse 1.6s infinite ease-in-out;
+  }
+  @keyframes rt2HomePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+  .rt2-saldo-center-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin: 5px 0;
+    width: 100%;
+    gap: 5px;
+  }
+  .rt2-saldo-lbl-sm {
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: #dbeafe;
+    line-height: 1.25;
+  }
+  .rt2-hero-nominal {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: #bef264;
+    background: rgba(163, 230, 53, 0.12);
+    border: 1.5px solid #a3e635;
+    border-radius: 10px;
+    padding: 4px 10px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    word-break: break-word;
+    display: inline-block;
+    box-shadow: 0 2px 8px rgba(163, 230, 53, 0.16);
+  }
+
+  .rt2-dt-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    width: 100%;
+  }
+  .rt2-cal-2line {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.28;
+    text-align: right;
+  }
+  .rt2-jam-below {
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: #bae6fd;
+    line-height: 1.25;
+    margin-top: 1px;
+  }
+
+  /* =====================================================================
+     CARD JADWAL RONDA
+     ===================================================================== */
+  @keyframes rt2RondaSlideDown {
+    0% { opacity: 0; transform: translateY(-14px) scale(0.985); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .rt2-ronda-compact-card {
+    width: 100%;
+    border-radius: 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    padding: 11px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    opacity: 0;
+    transform: translateY(-14px);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .rt2-ronda-compact-card.slide-down-show {
+    animation: rt2RondaSlideDown 0.35s var(--ease-smooth) forwards;
+  }
+
+  .rt2-ronda-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--border-color);
+    gap: 10px;
+  }
+  .rt2-ronda-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .rt2-ronda-bell-ico {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--row-tint);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  @media (prefers-color-scheme: dark) {
+    .rt2-ronda-bell-ico { background: #1e3a8a; color: #60a5fa; }
+  }
+  .rt2-ronda-title-txt {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.25;
+  }
+  .rt2-ronda-date-right {
+    font-size: 0.69rem;
+    font-weight: 500;
+    text-align: right;
+    color: var(--primary);
+    line-height: 1.28;
+    flex-shrink: 0;
+  }
+  @media (prefers-color-scheme: dark) {
+    .rt2-ronda-date-right { color: #60a5fa; }
+  }
+  .rt2-ronda-petugas-list {
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: var(--text-body);
+    line-height: 1.48;
+    word-break: break-word;
+  }
+
+  /* =====================================================================
+     HEADER JUDUL KONTEN
+     ===================================================================== */
+  .rt2-sec-banner-box {
+    background: var(--deboss-bg);
+    border: 1px solid var(--deboss-border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: var(--deboss-shadow);
+  }
+  .rt2-sec-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--deboss-text);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-align: center;
+    width: 100%;
+    margin: 0;
+    text-shadow: var(--deboss-text-shadow);
+  }
+
+  /* TOMBOL LINK HALAMAN LAPAK WARGA */
+  .rt2-mini-info-box-wrap {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+  }
+  .rt2-lapak-link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--card-bg);
+    color: var(--primary);
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
+    padding: 8px 18px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.35;
+    box-shadow: var(--card-shadow);
+    cursor: pointer;
+    transition: all 0.18s var(--ease-smooth);
+  }
+  @media (prefers-color-scheme: dark) {
+    .rt2-lapak-link-btn { color: #60a5fa; }
+  }
+  html.dark .rt2-lapak-link-btn, body.dark .rt2-lapak-link-btn, [data-theme="dark"] .rt2-lapak-link-btn {
+    color: #60a5fa;
+  }
+  .rt2-lapak-link-btn:hover {
+    background: var(--primary);
+    color: #ffffff !important;
+    border-color: var(--primary);
+    transform: translateY(-1px);
+  }
+  .rt2-lapak-link-btn svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    fill: none;
+    flex-shrink: 0;
+  }
+
+  /* =====================================================================
+     3. AGENDA KEGIATAN WARGA
+     ===================================================================== */
+  .rt2-agenda-2grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .rt2-ag-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .rt2-ag-top-meta {
+    background: var(--ag-meta-bg, #475569);
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .rt2-ag-cat-pill {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .rt2-status-badge {
+    font-size: 0.64rem;
+    font-weight: 600;
+    padding: 2.5px 9px;
+    border-radius: 99px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #ffffff;
+    line-height: 1.35;
+  }
+  .rt2-status-badge.done { color: #15803d; }
+  .rt2-status-badge.upcoming { color: #dc2626; }
+  .rt2-status-badge.today { color: #b45309; }
+  .rt2-status-badge.ongoing { color: #dc2626; }
+  .rt2-status-badge svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 2.4; }
+
+  .rt2-lamp-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .rt2-lamp-dot.slow {
+    background: #f59e0b;
+    box-shadow: 0 0 6px #f59e0b;
+    animation: rt2HomeBlinkSlow 1.35s infinite ease-in-out;
+  }
+  .rt2-lamp-dot.fast {
+    background: #ef4444;
+    box-shadow: 0 0 8px #ef4444;
+    animation: rt2HomeBlinkFast 0.42s infinite ease-in-out;
+  }
+  @keyframes rt2HomeBlinkSlow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.2; transform: scale(0.8); }
+  }
+  @keyframes rt2HomeBlinkFast {
+    0%, 100% { opacity: 1; transform: scale(1.12); }
+    50% { opacity: 0.12; transform: scale(0.75); }
+  }
+
+  .rt2-ag-body-pad {
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .rt2-ag-head-row { display: flex; align-items: center; gap: 12px; }
+  .rt2-ag-thumb-box {
+    width: 66px;
+    height: 66px;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    cursor: zoom-in;
+    background: var(--card-sub-bg);
+    border: 1px solid var(--border-color);
+  }
+  .rt2-ag-thumb-box.has-video { cursor: pointer; }
+  .rt2-ag-thumb-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.2s var(--ease-smooth);
+  }
+  .rt2-ag-thumb-box:hover img { transform: scale(1.07); }
+  .rt2-thumb-icon-badge {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    background: rgba(15, 23, 42, 0.78);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .rt2-thumb-icon-badge.video-badge { background: #dc2626; }
+  .rt2-thumb-icon-badge svg { width: 11px; height: 11px; stroke: #fff; fill: none; stroke-width: 2.2; }
+
+  .rt2-ag-title-main { font-size: 0.96rem; font-weight: 600; color: var(--text-main); line-height: 1.35; margin: 0; }
+  .rt2-ag-rows-list { display: flex; flex-direction: column; gap: 2px; }
+  .rt2-ag-row-item {
+    display: grid;
+    grid-template-columns: 76px 10px 1fr;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 400;
+    align-items: baseline;
+  }
+  .rt2-ag-row-item.tinted { background: var(--row-tint); }
+  .rt2-ag-lbl { color: var(--text-muted); font-weight: 400; font-size: 0.76rem; }
+  .rt2-ag-col { color: var(--text-muted); font-weight: 400; font-size: 0.76rem; }
+  .rt2-ag-val { color: var(--text-body); font-weight: 400; line-height: 1.42; font-size: 0.78rem; }
+  .rt2-ag-val.highlight-bold { font-size: 0.85rem; font-weight: 600; color: var(--text-main); }
+
+  .rt2-ag-btn-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 2px;
+  }
+  .rt2-btn-wa-pill {
+    background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; padding: 6px 6px; border-radius: 8px; font-size: 0.68rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; text-align: center; line-height: 1.2; transition: background 0.15s;
+  }
+  .rt2-btn-wa-pill:hover { background: #bbf7d0; }
+  .rt2-btn-wa-pill svg { width: 12px; height: 12px; fill: currentColor; flex-shrink: 0; }
+
+  .rt2-btn-cal-pill {
+    background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; padding: 6px 6px; border-radius: 8px; font-size: 0.68rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; text-align: center; line-height: 1.2; transition: background 0.15s;
+  }
+  .rt2-btn-cal-pill:hover { background: #e9d5ff; }
+  .rt2-btn-cal-pill svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.2; fill: none; flex-shrink: 0; }
+
+  .rt2-btn-hasil-pill {
+    background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 6px 6px; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 0.68rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; text-align: center; line-height: 1.2; transition: background 0.15s, color 0.15s;
+  }
+  .rt2-btn-hasil-pill:hover { background: #bfdbfe; }
+  .rt2-btn-hasil-pill svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.1; fill: none; flex-shrink: 0; }
+
+  .rt2-center-btn-row { margin-top: 14px; display: flex; justify-content: center; }
+  .rt2-outline-action-btn {
+    background: var(--card-bg); color: var(--primary); border: 1.5px solid var(--border-color); padding: 7px 20px; border-radius: 10px; font-family: 'Poppins', sans-serif; font-size: 0.78rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; box-shadow: var(--card-shadow); transition: all 0.18s var(--ease-smooth);
+  }
+  @media (prefers-color-scheme: dark) { .rt2-outline-action-btn { color: #60a5fa; } }
+  .rt2-outline-action-btn:hover { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+  /* =====================================================================
+     4. BERITA & INTERMEZO
+     ===================================================================== */
+  .rt2-4col-slider-track {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    width: 100%;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .rt2-4col-slider-track::-webkit-scrollbar { display: none; }
+
+  .rt2-berita-med-card {
+    flex: 0 0 calc((100% - 42px) / 4);
+    background: var(--card-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: none;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease-smooth), border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .rt2-berita-med-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .rt2-berita-thumb-wrap { position: relative; width: 100%; height: 150px; overflow: hidden; background: var(--card-sub-bg); }
+  .rt2-berita-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rt2-berita-med-body { padding: 12px 13px 14px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
+  .rt2-berita-title-13pt { font-size: 0.9rem; font-weight: 600; color: var(--text-main); line-height: 1.38; margin: 0; }
+  .rt2-berita-excerpt-sm { font-size: 0.76rem; color: var(--text-muted); line-height: 1.48; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0; }
+  .rt2-btn-selengkapnya {
+    margin-top: auto; align-self: flex-start; background: var(--row-tint); color: var(--primary); border: 1px solid var(--border-color); padding: 5px 11px; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 0.72rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.18s var(--ease-smooth);
+  }
+  @media (prefers-color-scheme: dark) { .rt2-btn-selengkapnya { color: #60a5fa; } }
+  .rt2-berita-med-card:hover .rt2-btn-selengkapnya { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+  /* =====================================================================
+     5. LAPAK WARGA & MODAL DETAIL TOKO
+     ===================================================================== */
+  .rt2-lapak-filters-below {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .rt2-filter-pill {
+    background: var(--card-bg); color: var(--text-muted); border: 1px solid var(--border-color); padding: 5px 12px; border-radius: 10px; font-family: 'Poppins', sans-serif; font-size: 0.71rem; font-weight: 600; cursor: pointer; transition: all 0.18s var(--ease-smooth);
+  }
+  .rt2-filter-pill:hover, .rt2-filter-pill.active {
+    background: linear-gradient(135deg, #1155CC 0%, #07296b 100%); color: #ffffff; border-color: #07296b;
+  }
+
+  @keyframes rt2ZoomInCard {
+    0% { opacity: 0; transform: translateY(14px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .rt2-lpk-card-item {
+    flex: 0 0 calc((100% - 42px) / 4);
+    background: var(--card-bg); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-color); box-shadow: var(--card-shadow); scroll-snap-align: start; display: flex; flex-direction: column; cursor: pointer; transition: border-color 0.22s ease, transform 0.22s var(--ease-smooth), box-shadow 0.22s var(--ease-smooth);
+  }
+  .rt2-lpk-card-item.zoom-anim { animation: rt2ZoomInCard 0.3s var(--ease-smooth) both; }
+  .rt2-lpk-card-item:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 12px 24px rgba(17, 85, 204, 0.14); }
+  .rt2-lpk-thumb-box {
+    position: relative; width: 100%; height: 142px; background: var(--card-sub-bg); border-bottom: 1px solid var(--border-color); overflow: hidden;
+  }
+  .rt2-lpk-thumb-box img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; transition: transform 0.3s var(--ease-smooth); }
+  .rt2-lpk-card-item:hover .rt2-lpk-thumb-box img { transform: scale(1.05); }
+  .rt2-lpk-badges-top { position: absolute; top: 8px; left: 8px; display: flex; gap: 4px; z-index: 2; flex-wrap: wrap; }
+  .rt2-lpk-badge-chip { display: inline-block; background: rgba(255, 255, 255, 0.95); color: #1155CC; font-size: 0.64rem; padding: 2px 8px; border-radius: 6px; font-weight: 600; border: 1px solid #bfdbfe; }
+  .rt2-lpk-card-body { padding: 12px 13px 13px; display: flex; flex-direction: column; flex-grow: 1; gap: 4px; }
+  .rt2-lpk-card-title { font-size: 0.88rem; font-weight: 600; margin: 0; color: var(--primary); line-height: 1.32; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .rt2-lpk-card-desc { font-size: 0.74rem; font-weight: 400; color: var(--text-body); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.42; margin: 0; }
+  .rt2-lpk-card-loc { display: flex; align-items: flex-start; gap: 5px; font-size: 0.7rem; font-weight: 400; color: var(--text-muted); margin-top: auto; padding-top: 5px; line-height: 1.38; }
+  .rt2-lpk-card-loc svg { width: 12px; height: 12px; flex-shrink: 0; margin-top: 2px; color: var(--text-muted); }
+  .rt2-lpk-card-wa { display: inline-flex; align-items: center; gap: 5px; font-size: 0.7rem; font-weight: 600; color: #15803d; margin-top: 2px; }
+  .rt2-lpk-card-wa svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+  /* Modal Detail Toko (Level 1) */
+  .rt2-lpk-modal-thumb-wrap {
+    position: relative;
+    width: 100%;
+    height: 195px;
+    min-height: 195px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--modal-border);
+    margin-bottom: 12px;
+    cursor: zoom-in;
+    background: var(--modal-sub-bg);
+  }
+  .rt2-lpk-modal-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    transition: transform 0.3s var(--ease-smooth);
+  }
+  .rt2-lpk-modal-thumb-wrap:hover .rt2-lpk-modal-thumb { transform: scale(1.03); }
+  .rt2-lpk-zoom-hint { position: absolute; right: 8px; bottom: 8px; background: rgba(255, 255, 255, 0.94); color: #0f172a; border: 1px solid #cbd5e1; font-size: 0.63rem; font-weight: 600; padding: 3px 9px; border-radius: 7px; pointer-events: none; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12); }
+  .rt2-lpk-modal-desc { font-size: 0.79rem; font-weight: 400; color: var(--text-body); margin: 4px 0 8px; line-height: 1.55; }
+  .rt2-lpk-wa-btn { display: inline-flex; align-items: center; gap: 6px; background: #15803d; color: #ffffff !important; padding: 8px 15px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; text-decoration: none; margin-top: 9px; border: 1px solid #166534; width: fit-content; box-shadow: 0 3px 10px rgba(21, 128, 61, 0.24); transition: transform 0.18s ease, background 0.18s ease; }
+  .rt2-lpk-wa-btn:hover { background: #166534; transform: translateY(-1px); }
+  .rt2-lpk-wa-btn svg { width: 15px; height: 15px; }
+
+  /* Card Melayani List Produk / Jasa (2 Grid) */
+  .rt2-lpk-melayani-card {
+    background: var(--modal-sub-bg);
+    border: 1px solid var(--modal-border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+  .rt2-lpk-melayani-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 0 0 8px 0;
+  }
+  .rt2-lpk-melayani-head svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--primary);
+    stroke-width: 2.2;
+    fill: none;
+    flex-shrink: 0;
+  }
+  .rt2-lpk-melayani-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+  }
+  .rt2-lpk-melayani-list li {
+    position: relative;
+    padding-left: 13px;
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: var(--text-body);
+    line-height: 1.4;
+    word-break: break-word;
+  }
+  .rt2-lpk-melayani-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+
+  /* Section Etalase Produk di Bawah Identitas & Melayani */
+  .rt2-lpk-etalase-sec {
+    border-top: 1.5px dashed var(--modal-border);
+    margin-top: 14px;
+    padding-top: 13px;
+  }
+  .rt2-lpk-etalase-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .rt2-lpk-etalase-title {
+    font-size: 0.77rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--text-main);
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .rt2-lpk-etalase-count {
+    font-size: 0.67rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--row-tint);
+    border: 1px solid var(--tint-border);
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+
+  .rt2-lpk-prod-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .rt2-lpk-prod-card { background: var(--modal-sub-bg); border: 1px solid var(--modal-border); border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.2s var(--ease-smooth), border-color 0.2s ease, box-shadow 0.2s ease; }
+  .rt2-lpk-prod-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(17, 85, 204, 0.12); }
+  .rt2-lpk-prod-thumb-box { position: relative; width: 100%; height: 112px; background: var(--modal-bg); border-bottom: 1px solid var(--modal-border); overflow: hidden; }
+  .rt2-lpk-prod-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.28s var(--ease-smooth); }
+  .rt2-lpk-prod-card:hover img { transform: scale(1.05); }
+  .rt2-lpk-prod-body { padding: 9px 10px; display: flex; flex-direction: column; flex-grow: 1; gap: 4px; }
+  .rt2-lpk-prod-name { font-size: 0.74rem; font-weight: 600; color: var(--text-main); margin: 0; line-height: 1.32; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .rt2-lpk-prod-note { font-size: 0.67rem; font-weight: 400; color: var(--text-muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .rt2-lpk-prod-price { font-size: 0.75rem; color: var(--primary); font-weight: 700; margin-top: auto; padding-top: 3px; display: flex; align-items: center; gap: 4px; }
+  .rt2-lpk-prod-price svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+  /* Modal Lightbox Produk & Foto (Level 2) */
+  .rt2-lpk-zoom-layer {
+    --card-bg: #ffffff;
+    --card-sub: #f8fafc;
+    --text-main: #0f172a;
+    --text-body: #334155;
+    --text-muted: #64748b;
+    --border-line: #e2e8f0;
+    --primary: #1155CC;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: 100vw !important; height: 100dvh !important; margin: 0 !important; padding: 16px !important; background: rgba(15, 23, 42, 0.72) !important; display: none; align-items: center !important; justify-content: center !important; z-index: 2147483647 !important; font-family: 'Poppins', sans-serif; box-sizing: border-box; opacity: 0; transition: opacity 0.16s ease; cursor: pointer;
+  }
+  .rt2-lpk-zoom-layer.show { display: flex !important; opacity: 1; }
+  .rt2-lpk-zoom-inner { position: relative; display: flex; justify-content: center; align-items: center; margin: auto !important; transform: translateY(10px) scale(0.96); transition: transform 0.2s var(--ease); will-change: transform; cursor: default; }
+  .rt2-lpk-zoom-layer.show .rt2-lpk-zoom-inner { transform: translateY(0) scale(1); }
+
+  .rt2-lpk-zoom-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-line);
+    border-radius: 20px;
+    overflow: hidden;
+    width: min(90vw, 540px);
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.38);
+    position: relative;
+  }
+  .rt2-lpk-zoom-img-side {
+    background: var(--card-sub);
+    border-right: 1px solid var(--border-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 250px;
+    max-height: 360px;
+    overflow: hidden;
+  }
+  .rt2-lpk-zoom-img-side img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .rt2-lpk-zoom-info {
+    padding: 20px 18px 18px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .rt2-lpk-zoom-store-tag {
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .rt2-lpk-zoom-title {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 0;
+    line-height: 1.35;
+  }
+  .rt2-lpk-zoom-price {
+    font-size: 1.02rem;
+    color: var(--primary);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .rt2-lpk-zoom-price svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+  .rt2-lpk-zoom-desc {
+    font-size: 0.76rem;
+    font-weight: 400;
+    color: var(--text-body);
+    line-height: 1.5;
+    margin: 2px 0 4px;
+    max-height: 120px;
+    overflow-y: auto;
+  }
+  .rt2-lpk-zoom-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #15803d;
+    color: #ffffff !important;
+    padding: 8px 14px;
+    border-radius: 99px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 6px;
+    border: 1px solid #166534;
+    box-shadow: 0 3px 10px rgba(21, 128, 61, 0.24);
+    transition: background 0.18s ease, transform 0.18s ease;
+  }
+  .rt2-lpk-zoom-wa:hover {
+    background: #166534;
+    transform: translateY(-1px);
+  }
+  .rt2-lpk-zoom-wa svg {
+    width: 14px;
+    height: 14px;
+  }
+  .rt2-lpk-zoom-full { max-width: 88vw; max-height: 78dvh; border-radius: 15px; object-fit: contain; background: #141414; border: 1px solid var(--border-line); box-shadow: 0 20px 46px rgba(0, 0, 0, 0.42); display: block; }
+  .rt2-lpk-zoom-close { position: absolute; top: 10px; right: 10px; font-size: 18px; font-weight: 600; cursor: pointer; color: #dc2626; background: #fef2f2; border: 1px solid #fecaca; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 15; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16); transition: transform 0.15s ease, background 0.15s ease; }
+  .rt2-lpk-zoom-close:hover { background: #fee2e2; transform: scale(1.06); }
+
+  .rt2-empty-state { width: 100%; padding: 18px; text-align: center; font-size: 0.8rem; color: var(--text-muted); border: 1px dashed var(--border-color); border-radius: 12px; background: var(--card-bg); }
+
+  .rt2-home-footer { margin-top: 28px; padding: 18px 12px 20px; display: flex; justify-content: center; align-items: center; border-top: 1px dashed var(--spacer-line); text-align: center; }
+  .rt2-footer-content { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 700px; }
+  .rt2-himbauan-text { font-family: 'Space Grotesk', sans-serif; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.4; }
+  .rt2-home-footer img { height: 86px; width: auto; object-fit: contain; display: block; }
+
+  /* =====================================================================
+     MODAL POPUP UNIVERSAL (LEVEL 1)
+     ===================================================================== */
+  .rt2-home-modal-layer {
+    --primary: #1155CC;
+    --card-bg: #ffffff;
+    --card-sub-bg: #f8fafc;
+    --text-main: #0f172a;
+    --text-body: #334155;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --row-tint: #eff5ff;
+    --tint-border: #bfdbfe;
+    --ag-meta-bg: #475569;
+    --modal-bg: #ffffff;
+    --modal-sub-bg: #f8fafc;
+    --modal-border: #cbd5e1;
+
+    position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: 100vw !important; height: 100dvh !important; margin: 0 !important; background: rgba(15, 23, 42, 0.65) !important; display: flex; align-items: center !important; justify-content: center !important; z-index: 2147483640 !important; padding: 16px !important; cursor: pointer; font-family: 'Poppins', sans-serif; box-sizing: border-box; opacity: 0; visibility: hidden; transition: opacity 0.14s ease, visibility 0.14s ease;
+  }
+  .rt2-home-modal-layer.open { opacity: 1; visibility: visible; }
+  .rt2-modal-window { background-color: var(--modal-bg); color: var(--text-main); border: 1.5px solid var(--modal-border); width: min(92vw, 460px); max-width: 460px; max-height: 84dvh; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; position: relative; margin: auto !important; cursor: default; box-shadow: 0 18px 36px rgba(15, 23, 42, 0.28); transform: scale(0.97); transition: transform 0.14s ease; will-change: transform, opacity; }
+  .rt2-home-modal-layer.open .rt2-modal-window { transform: scale(1); }
+  .rt2-modal-window.media-bare { background: transparent; border: none; box-shadow: none; width: auto; max-width: 92vw; max-height: 86dvh; overflow: visible; align-items: center; justify-content: center; pointer-events: none; }
+  .rt2-modal-window.media-bare .rt2-modal-scroll { padding: 0; overflow: visible; align-items: center; justify-content: center; pointer-events: none; background: transparent; }
+  .rt2-bare-img { width: auto; height: auto; max-width: 90vw; max-height: 82dvh; border-radius: 14px; display: block; object-fit: contain; pointer-events: auto; cursor: default; background: #141414; box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35); }
+  .rt2-bare-video { width: min(820px, 90vw); aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; pointer-events: auto; cursor: default; box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35); }
+  .rt2-bare-video iframe, .rt2-bare-video video { width: 100%; height: 100%; border: 0; object-fit: contain; display: block; }
+  .rt2-modal-exit-btn { position: fixed; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 50%; background: #ffffff; color: #dc2626; border: 1.5px solid #fecaca; cursor: pointer; pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; z-index: 2147483642; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); transition: background 0.12s ease, transform 0.12s ease; }
+  .rt2-modal-exit-btn:hover { background: #fef2f2; transform: scale(1.06); }
+  .rt2-modal-exit-btn svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.5; fill: none; }
+  .rt2-modal-scroll { padding: 18px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 6px; background-color: var(--modal-bg); }
+
+  /* LIST ARSIP RINGKAS */
+  .rt2-archive-simple-list { display: flex; flex-direction: column; gap: 9px; padding-top: 6px; }
+  .rt2-archive-simple-row { display: flex; align-items: center; gap: 11px; padding: 9px 11px; border: 1px solid var(--modal-border); background: var(--modal-sub-bg); border-radius: 11px; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
+  .rt2-archive-simple-row:hover { background: var(--row-tint); border-color: var(--primary); }
+  .rt2-archive-simple-row img { width: 52px; height: 52px; border-radius: 9px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--modal-border); }
+  .rt2-archive-simple-title { font-size: 0.86rem; font-weight: 600; color: var(--text-main); margin-bottom: 2px; }
+  .rt2-archive-simple-date { font-size: 0.74rem; color: #000000; font-weight: 500; }
+
+  /* MODAL HASIL KEGIATAN & ARTIKEL */
+  .rt2-hasil-direct-wrap { padding-top: 4px; display: flex; flex-direction: column; gap: 12px; font-size: 0.86rem; color: var(--text-body); line-height: 1.6; }
+  .rt2-hasil-section-box { border: 1px solid var(--modal-border); border-radius: 12px; padding: 12px 14px; background: var(--modal-sub-bg); }
+  .rt2-hasil-section-box.white-box { background: var(--modal-bg); }
+  .rt2-hasil-direct-header {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--row-tint);
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    line-height: 1.35;
+    border: 1px solid var(--modal-border);
+  }
+  .rt2-hasil-direct-date {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #000000;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--modal-border);
+  }
+  .rt2-hasil-direct-place {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #000000;
+    padding-top: 6px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .rt2-hasil-direct-header {
+      color: #93c5fd;
+      background: #1e293b;
+      border-color: #334155;
+    }
+    .rt2-hasil-direct-date,
+    .rt2-hasil-direct-place,
+    .rt2-archive-simple-date {
+      color: #f8fafc;
+    }
+  }
+  html.dark .rt2-hasil-direct-header, body.dark .rt2-hasil-direct-header, [data-theme="dark"] .rt2-hasil-direct-header {
+    color: #93c5fd;
+    background: #1e293b;
+    border-color: #334155;
+  }
+  html.dark .rt2-hasil-direct-date, body.dark .rt2-hasil-direct-date, [data-theme="dark"] .rt2-hasil-direct-date,
+  html.dark .rt2-hasil-direct-place, body.dark .rt2-hasil-direct-place, [data-theme="dark"] .rt2-hasil-direct-place,
+  html.dark .rt2-archive-simple-date, body.dark .rt2-archive-simple-date, [data-theme="dark"] .rt2-archive-simple-date {
+    color: #f8fafc;
+  }
+
+  .rt2-hasil-direct-label { font-size: 0.82rem; font-weight: 600; color: var(--text-main); padding-bottom: 7px; margin-bottom: 8px; border-bottom: 1px solid var(--modal-border); }
+  .rt2-hasil-direct-text { font-size: 0.84rem; color: var(--text-body); }
+  .rt2-doc-static-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 4px; align-items: start; }
+  .rt2-doc-static-grid img { width: 100%; height: auto; object-fit: contain; border-radius: 9px; border: 1px solid var(--modal-border); display: block; cursor: default; pointer-events: none; }
+  .rt2-doc-video { position: relative; padding-bottom: 56.25%; height: 0; border-radius: 10px; overflow: hidden; background: #000; margin-top: 8px; border: 1px solid var(--modal-border); }
+  .rt2-doc-video iframe, .rt2-doc-video video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; object-fit: contain; }
+  .rt2-article-hero-img { width: 100%; max-height: 340px; object-fit: contain; background: var(--modal-sub-bg); border: 1px solid var(--modal-border); border-radius: 12px; display: block; margin-bottom: 10px; }
+  .rt2-article-content-area { padding: 4px 6px 8px; }
+  .rt2-article-big-title { font-size: 1.15rem; font-weight: 600; color: var(--text-main); line-height: 1.35; margin: 0 0 10px; }
+  .rt2-article-body-text { font-size: 0.86rem; color: var(--text-body); line-height: 1.7; }
+  .rt2-article-body-text p { margin-bottom: 10px; }
+  .rt2-article-body-text a { color: #60a5fa; }
+  .rt2-article-body-text iframe,
+  .rt2-article-body-text video {
+    width: 100% !important;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto !important;
+    min-height: 210px;
+    border-radius: 10px;
+    border: 1px solid var(--modal-border);
+    background: #000;
+    margin: 8px 0;
+    display: block;
+  }
+  @media (prefers-color-scheme: light) { .rt2-article-body-text a { color: var(--primary); } }
+
+  /* Modal Cuaca */
+  .rt2-wx-modal-wrap { display: flex; flex-direction: column; gap: 12px; }
+  .rt2-wx-modal-hero {
+    background: linear-gradient(135deg, #1155CC 0%, #063E9E 100%);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .rt2-wx-loc-title { font-size: 0.92rem; font-weight: 600; color: #ffffff; line-height: 1.3; }
+  .rt2-wx-loc-sub { font-size: 0.72rem; font-weight: 400; color: #bae6fd; margin-top: 2px; }
+  .rt2-wx-temp-big { font-size: 1.65rem; font-weight: 600; color: #bef264; line-height: 1.1; text-align: right; }
+  .rt2-wx-cond-lbl { font-size: 0.72rem; font-weight: 500; color: #ffffff; text-align: right; margin-top: 2px; }
+  .rt2-wx-stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .rt2-wx-stat-box {
+    background: var(--modal-sub-bg);
+    border: 1px solid var(--modal-border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  .rt2-wx-stat-lbl { font-size: 0.64rem; font-weight: 500; color: var(--text-muted); display: block; }
+  .rt2-wx-stat-val { font-size: 0.78rem; font-weight: 600; color: var(--text-main); margin-top: 2px; display: block; }
+  .rt2-wx-forecast-list { display: flex; flex-direction: column; gap: 6px; }
+  .rt2-wx-fc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--modal-sub-bg);
+    border: 1px solid var(--modal-border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.76rem;
+  }
+  .rt2-wx-fc-time { font-weight: 600; color: var(--text-main); min-width: 68px; }
+  .rt2-wx-fc-desc { flex: 1; color: var(--text-body); display: flex; align-items: center; gap: 6px; }
+  .rt2-wx-fc-temp { font-weight: 600; color: var(--primary); white-space: nowrap; }
+  .rt2-wx-gps-btn {
+    width: 100%;
+    height: 36px;
+    border-radius: 9px;
+    border: 1px solid var(--primary);
+    background: var(--row-tint);
+    color: var(--primary);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  @media (max-width: 820px) {
+    .rt2-home-root { padding: 4px 0 14px; }
+    .rt2-home-spacer { margin: 16px 0; }
+    .rt2-slide-nav { display: none !important; }
+
+    .rt2-top-2grid { grid-template-columns: 1fr; gap: 0; }
+
+    .rt2-mobile-slider-spacer {
+      display: block;
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent 0%, var(--spacer-line) 50%, transparent 100%);
+      margin: 12px 0;
+    }
+
+    .rt2-bleed-mobile { width: 100%; margin-left: 0; margin-right: 0; }
+    .rt2-bleed-mobile .rt2-media-track,
+    .rt2-bleed-mobile .rt2-4col-slider-track { padding-left: 0; padding-right: 0; gap: 10px; }
+    .rt2-media-skeleton,
+    .rt2-media-only-item { flex: 0 0 230px; height: 132px; border-radius: 14px; }
+
+    .rt2-saldo-clean-card { min-height: 146px; padding: 12px 13px; border-radius: 16px; grid-template-columns: 1fr 1fr; gap: 0; }
+    .rt2-wx-clean-btn { padding-right: 10px; }
+    .rt2-saldo-right-pane { padding-left: 10px; }
+    .rt2-wx-head { font-size: 0.58rem; }
+    .rt2-wx-emoji { font-size: 1.3rem; }
+    .rt2-wx-temp { font-size: 1.6rem; }
+    .rt2-wx-desc { font-size: 0.7rem; }
+    .rt2-wx-loc { font-size: 0.61rem; }
+    .rt2-saldo-lbl-sm { font-size: 0.64rem; }
+    .rt2-hero-nominal { font-size: 0.96rem; padding: 3.5px 8px; border-radius: 9px; }
+    .rt2-cal-2line { font-size: 0.69rem; }
+    .rt2-jam-below { font-size: 0.63rem; }
+
+    .rt2-ronda-compact-card { padding: 10px 13px; }
+    .rt2-ronda-title-txt { font-size: 0.74rem; }
+    .rt2-ronda-date-right { font-size: 0.65rem; }
+    .rt2-ronda-petugas-list { font-size: 0.7rem; }
+
+    .rt2-agenda-2grid { grid-template-columns: 1fr; gap: 12px; }
+    .rt2-ag-body-pad { padding: 11px 12px; }
+    .rt2-ag-thumb-box { width: 60px; height: 60px; }
+    .rt2-ag-row-item { grid-template-columns: 72px 8px 1fr; padding: 5px 8px; }
+    .rt2-ag-btn-grid { gap: 5px; }
+    .rt2-btn-wa-pill, .rt2-btn-cal-pill, .rt2-btn-hasil-pill { font-size: 0.65rem; padding: 6px 4px; }
+
+    .rt2-berita-med-card, .rt2-lpk-card-item {
+      flex: 0 0 74%;
+      box-shadow: none !important;
+      border: 1px solid var(--border-color);
+    }
+    .rt2-berita-thumb-wrap, .rt2-lpk-thumb-box { height: 132px; }
+
+    .rt2-modal-window { width: min(88vw, 375px); max-width: 375px; max-height: 78dvh; }
+    .rt2-lpk-modal-thumb-wrap { height: 165px; min-height: 165px; }
+    .rt2-lpk-melayani-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 10px; }
+    .rt2-lpk-zoom-card { width: min(86vw, 330px); grid-template-columns: minmax(0, 1fr); }
+    .rt2-lpk-zoom-img-side { min-height: 195px; max-height: 230px; border-right: none; border-bottom: 1px solid var(--border-line); }
+    .rt2-lpk-zoom-info { padding: 15px; }
+  }
+</style>
+
+<div class="rt2-home-root">
+
+  <!-- 1 & 2. BARIS ATAS: SLIDER POSTER & KOTAK SALDO + CUACA BY BMKG -->
+  <section class="rt2-top-2grid">
+    <div class="rt2-slider-box-rel rt2-bleed-mobile">
+      <button aria-label="Sebelumnya" class="rt2-slide-nav prev" onclick="rt2ScrollTrack('rt2PosterMediaTrack', -240)" type="button">
+        <svg height="14" viewBox="0 0 24 24" width="14"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="rt2-media-track" id="rt2PosterMediaTrack">
+        <div class="rt2-media-skeleton">Memuat Poster...</div>
+      </div>
+      <button aria-label="Selanjutnya" class="rt2-slide-nav next" onclick="rt2ScrollTrack('rt2PosterMediaTrack', 240)" type="button">
+        <svg height="14" viewBox="0 0 24 24" width="14"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="rt2-mobile-slider-spacer"></div>
+
+    <div class="rt2-saldo-clean-card">
+      <button class="rt2-wx-clean-btn" onclick="rt2OpenWxModal()" title="Klik untuk detail prakiraan cuaca by BMKG" type="button">
+        <div class="rt2-wx-head">
+          <span>Info Cuaca BMKG</span>
+          <svg height="11" viewBox="0 0 24 24" width="11"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </div>
+
+        <div class="rt2-wx-mid">
+          <span class="rt2-wx-emoji" id="rt2WxEmoji">⛅</span>
+          <div class="rt2-wx-temp-box">
+            <span class="rt2-wx-temp" id="rt2WxTemp">--°C</span>
+            <span class="rt2-wx-desc" id="rt2WxDesc">Memuat...</span>
+          </div>
+        </div>
+
+        <div class="rt2-wx-loc">
+          <svg height="12" viewBox="0 0 24 24" width="12"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span id="rt2WxLocShort">Balecatur, Gamping</span>
+        </div>
+      </button>
+
+      <div class="rt2-saldo-right-pane">
+        <span class="rt2-live-badge">
+          <span class="rt2-live-green-dot"></span>
+          <span>Data Update</span>
+        </span>
+
+        <div class="rt2-saldo-center-box">
+          <span class="rt2-saldo-lbl-sm">Saldo Kas Paguyuban Tlogo</span>
+          <div class="rt2-hero-nominal" id="rt2SaldoNominal">Memuat...</div>
+        </div>
+
+        <div class="rt2-dt-block">
+          <div class="rt2-cal-2line" id="rt2HariTanggal2Line">Memuat hari...<br />Memuat tanggal...</div>
+          <div class="rt2-jam-below" id="rt2JamRealtime">--:-- WIB</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rt2-home-spacer"></div>
+
+  <!-- NOTIFIKASI JADWAL RONDA MALAM INI -->
+  <div class="rt2-ronda-compact-card" id="rt2RondaCardBox">
+    <div class="rt2-ronda-header">
+      <div class="rt2-ronda-title-wrap">
+        <div aria-hidden="true" class="rt2-ronda-bell-ico">
+          <svg fill="none" height="15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" stroke="currentColor" viewBox="0 0 24 24" width="15"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        </div>
+        <span class="rt2-ronda-title-txt">Jadwal Ronda Malam Ini</span>
+      </div>
+      <div class="rt2-ronda-date-right" id="rt2RondaHariBadge">Memuat...</div>
+    </div>
+    <div class="rt2-ronda-petugas-list" id="rt2RondaPetugasText">Memuat daftar petugas ronda...</div>
+  </div>
+
+  <div class="rt2-home-spacer"></div>
+
+  <!-- 3. KEGIATAN WARGA TLOGO, TAMANTIRTO -->
+  <section>
+    <div class="rt2-sec-banner-box">
+      <h2 class="rt2-sec-heading">KEGIATAN WARGA TLOGO, TAMANTIRTO</h2>
+    </div>
+    <div class="rt2-agenda-2grid" id="rt2AgendaGrid"></div>
+    <div class="rt2-center-btn-row">
+      <button class="rt2-outline-action-btn" onclick="rt2OpenArsipInformasiModal()" type="button">
+        Arsip Lain
+      </button>
+    </div>
+  </section>
+
+  <div class="rt2-home-spacer"></div>
+
+  <!-- 4. BERITA & INTERMEZO -->
+  <section>
+    <div class="rt2-sec-banner-box">
+      <h2 class="rt2-sec-heading">BERITA &amp; INTERMEZO</h2>
+    </div>
+    <div class="rt2-slider-box-rel rt2-bleed-mobile">
+      <button aria-label="Berita Sebelumnya" class="rt2-slide-nav grid-nav prev" onclick="rt2ScrollTrack('rt2BeritaTrack', -560)" type="button">
+        <svg height="14" viewBox="0 0 24 24" width="14"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="rt2-4col-slider-track" id="rt2BeritaTrack"></div>
+      <button aria-label="Berita Selanjutnya" class="rt2-slide-nav grid-nav next" onclick="rt2ScrollTrack('rt2BeritaTrack', 560)" type="button">
+        <svg height="14" viewBox="0 0 24 24" width="14"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+  </section>
+
+  <div class="rt2-home-spacer"></div>
+
+  <!-- 5. LAPAK WARGA -->
+  <section>
+    <div class="rt2-sec-banner-box">
+      <h2 class="rt2-sec-heading">LAPAK WARGA TLOGO, TAMANTIRTO</h2>
+    </div>
+    <div class="rt2-lapak-filters-below" id="rt2LapakFilterBar"></div>
+
+    <div class="rt2-slider-box-rel rt2-bleed-mobile">
+      <button aria-label="Lapak Sebelumnya" class="rt2-slide-nav grid-nav prev" onclick="rt2ScrollTrack('rt2LapakTrack', -560)" type="button">
+        <svg height="14" viewBox="0 0 24 24" width="14"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="rt2-4col-slider-track" id="rt2LapakTrack"></div>
+      <button aria-label="Lapak Selanjutnya" class="rt2-slide-nav grid-nav next" onclick="rt2ScrollTrack('rt2LapakTrack', 560)" type="button">
+        <svg height="14" viewBox="0 0 24 24" width="14"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+    <div class="rt2-mini-info-box-wrap">
+      <a class="rt2-lapak-link-btn" href="https://www.rt2pasekanlor.id/lapak" onclick="window.location.href='https://www.rt2pasekanlor.id/lapak'; return false;">
+        <svg height="14" viewBox="0 0 24 24" width="14"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" x2="21" y1="6" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span>Lapak lainnya di halaman Lapak warga</span>
+        <svg height="14" viewBox="0 0 24 24" width="14"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER -->
+  <footer class="rt2-home-footer">
+    <div class="rt2-footer-content">
+      <div class="rt2-himbauan-text">Jaga Kebersihan, Perkuat Keamanan, Rawat Kerukunan Menuju Kemandirian</div>
+      <img alt="Portal Warga RT 2 Pasekan Lor" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiXV9uai9NYOwne0RP0jKBb-ajPaFvOe91SnfYesBL2_mLHLQQ8KKXcATfn40usjlzQKzi00XIdu8DY1KrUGfcL0Z_PJVV3pZfqL4GjoFHSD47o4rGuz7h6OYWfRzHTr1gTA4zOpBJgdwx9y6SN5O_0w4YByoLioorYi6upHwl19Sb-um44FJbc3zUEArs/s1600/Thumb%20-%20Abu%2060.png" />
+    </div>
+  </footer>
+
+</div>
+
+<!-- MODAL POPUP UNIVERSAL (LEVEL 1) -->
+<div class="rt2-home-modal-layer" id="rt2ModalOverlay" onclick="rt2BackdropClose(event)">
+  <button aria-label="Tutup" class="rt2-modal-exit-btn" onclick="rt2CloseModal()" type="button">
+    <svg height="18" viewBox="0 0 24 24" width="18"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+  </button>
+  <div class="rt2-modal-window" id="rt2ModalWindow" onclick="event.stopPropagation()">
+    <div class="rt2-modal-scroll" id="rt2ModalScrollBody"></div>
+  </div>
+</div>
+
+<!-- MODAL LIGHTBOX PRODUK & FOTO (LEVEL 2) -->
+<div class="rt2-lpk-zoom-layer" id="rt2LpkZoomLayer">
+  <div class="rt2-lpk-zoom-inner" id="rt2LpkZoomInner"></div>
+</div>
+
+<script>
+//<![CDATA[
+(function() {
+  const SHEET_ID = '1BVCwUHAMbgW2_5Wi6wBai4BD1sS0dxZHizXEQ5i1t4A';
+  const SHEET_GID = '0';
+
+  const RONDA_SHEET_ID = '19CWd4rmQ_-MY63mZAE_U-9CdOzcMO5wUq8x6XnS8y8w';
+  const RONDA_SHEET_GID = '0';
+  const RONDA_SHEET_NAME = 'Ronda';
+
+  const modalOverlay = document.getElementById('rt2ModalOverlay');
+  const lpkZoomLayer = document.getElementById('rt2LpkZoomLayer');
+  const lpkZoomInner = document.getElementById('rt2LpkZoomInner');
+
+  function ensurePortalLayers() {
+    if (modalOverlay && modalOverlay.parentElement !== document.body) {
+      document.body.appendChild(modalOverlay);
+    }
+    if (lpkZoomLayer && lpkZoomLayer.parentElement !== document.body) {
+      document.body.appendChild(lpkZoomLayer);
+    }
+  }
+  ensurePortalLayers();
+
+  const TRANSPARENT_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+  const svgMap = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>';
+  const svgWa = '<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/></svg>';
+  const svgCheckList = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>';
+  const svgWallet = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M21 7.28V5c0-1.1-.9-2-2-2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-2.28A2 2 0 0 0 22 15V9a2 2 0 0 0-1-1.72zM20 9v6h-2V9h2zM5 19V5h14v2h-6c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h6v2H5z"/></svg>';
+
+  window.RT2_STORE = {
+    informasiAll: [],
+    lapakAll: [],
+    activeLapakCat: 'Semua',
+    itemsMap: {},
+    wx: {
+      lat: -7.8014,
+      lon: 110.2946,
+      lokasiNama: 'Balecatur, Gamping',
+      kotaProv: 'Kab. Sleman, DI Yogyakarta',
+      sumberLokasi: 'Wilayah RT 2 Pasekan Lor',
+      current: null,
+      hourly: []
+    }
+  };
+  let uid = 0;
+
+  function saveItem(obj) {
+    const id = 'item_' + (++uid);
+    window.RT2_STORE.itemsMap[id] = obj;
+    return id;
+  }
+
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function isDirectVideoFile(url) {
+    if (!url) return false;
+    const clean = url.split('?')[0].toLowerCase();
+    return /\.(mp4|webm|ogg|mov|m4v)$/.test(clean) || url.toLowerCase().includes('googlevideo.com');
+  }
+
+  function buildVideoPlayerHTML(videoUrl, autoplay) {
+    if (!videoUrl) return '';
+    if (isDirectVideoFile(videoUrl)) {
+      return '<video src="' + esc(videoUrl) + '" controls ' + (autoplay ? 'autoplay ' : '') + 'playsinline preload="metadata"></video>';
+    }
+    let embedSrc = videoUrl;
+    if (autoplay && (embedSrc.includes('youtube.com/embed/') || embedSrc.includes('blogger.com/video.g'))) {
+      embedSrc += (embedSrc.includes('?') ? '&' : '?') + 'autoplay=1';
+    }
+    return '<iframe src="' + esc(embedSrc) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  }
+
+  window.rt2ScrollTrack = function(trackId, distance) {
+    const el = document.getElementById(trackId);
+    if (!el) return;
+    const maxScrollLeft = el.scrollWidth - el.clientWidth;
+    if (distance > 0 && el.scrollLeft >= maxScrollLeft - 5) {
+      el.scrollTo({ left: 0, behavior: 'smooth' });
+    } else if (distance < 0 && el.scrollLeft <= 5) {
+      el.scrollTo({ left: maxScrollLeft, behavior: 'smooth' });
+    } else {
+      el.scrollBy({ left: distance, behavior: 'smooth' });
+    }
+  };
+
+  function getFullJavaneseDateStr(dateObj) {
+    const hariList = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const pasaranList = ['Legi', 'Pahing', 'Pon', 'Wage', 'Kliwon'];
+    const bulanList = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+    const baseUtc = Date.UTC(1970, 0, 1);
+    const curUtc = Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+    const diffDays = Math.floor((curUtc - baseUtc) / 86400000);
+    const pasaranIdx = ((diffDays + 3) % 5 + 5) % 5;
+
+    const baris1 = hariList[dateObj.getDay()] + ' ' + pasaranList[pasaranIdx];
+    const baris2 = dateObj.getDate() + ' ' + bulanList[dateObj.getMonth()] + ' ' + dateObj.getFullYear();
+    return {
+      baris1: baris1,
+      baris2: baris2,
+      full: baris1 + ',<br>' + baris2
+    };
+  }
+
+  function updateWaktuKotakSaldo() {
+    const now = new Date();
+    const dStr = getFullJavaneseDateStr(now);
+
+    const calEl = document.getElementById('rt2HariTanggal2Line');
+    const jamEl = document.getElementById('rt2JamRealtime');
+
+    if (calEl) {
+      calEl.innerHTML = dStr.baris1 + '<br>' + dStr.baris2;
+    }
+    if (jamEl) {
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      jamEl.textContent = hh + ':' + mm + ' WIB';
+    }
+  }
+
+  function loadSaldoI11() {
+    const cb = 'rt2SaldoCb_' + Date.now();
+    window[cb] = function(res) {
+      try {
+        const cell = res && res.table && res.table.rows && res.table.rows[0] && res.table.rows[0].c[0];
+        if (cell && (cell.f || cell.v !== null)) {
+          const val = cell.f ? String(cell.f).trim() : ('Rp ' + Number(cell.v).toLocaleString('id-ID'));
+          const nomEl = document.getElementById('rt2SaldoNominal');
+          if (nomEl) nomEl.textContent = val;
+        }
+      } catch (e) {}
+      delete window[cb];
+    };
+    const s = document.createElement('script');
+    s.src = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?gid=' + SHEET_GID + '&range=I11&tqx=out:json;responseHandler:' + cb;
+    document.body.appendChild(s);
+  }
+
+  /* =========================================================================
+     NOTIFIKASI JADWAL RONDA MALAM INI (SHEET RONDA)
+     ========================================================================= */
+  const FALLBACK_RONDA = {
+    "SENIN": ["TRI MADIYANTO", "WISNU PRABOWO", "ANANG DHIAN K.", "CUCU SUKMANA", "KARYADI", "RONI"],
+    "SELASA": ["SUGENG", "RENGGA D.", "TRI SUHARYANTO", "RUDIYANTO", "EKO B.", "NUR F.", "WIDODO"],
+    "RABU": ["YULIANTO", "SUPARDI", "TWENTY APRILIYAN", "DEDI S.", "MIKI", "GOODMAN MANULANG", "BAGUS HANDOKO", "AGUS H."],
+    "KAMIS": ["ARI SUPRIYANTO", "TRI SETYO WINARYANTO", "ARGA D. WICAKSANA", "DONI HARIYANTO", "HUDIYONO", "FERI", "SUNARDI"],
+    "JUM'AT": ["SATRIA", "IBNU", "RIZAL", "PEMUDA 1", "PEMUDA 2", "PEMUDA 3", "PEMUDA 4"],
+    "SABTU": ["NGADIMIN", "ARIS YUSWANTORO", "PRIYOTO", "SURAHYA", "ARI NUGROHO"],
+    "MINGGU": ["KARTI NURJANI", "SAMIJOKO", "TRISNA SANJAYA", "FAJAR YUNIANTO", "SARJIYO"]
+  };
+
+  function renderRondaNotif(petugasArr, dateHtml) {
+    const listText = document.getElementById('rt2RondaPetugasText');
+    const dayBadge = document.getElementById('rt2RondaHariBadge');
+    const cardBox = document.getElementById('rt2RondaCardBox');
+
+    if (dayBadge && dateHtml) dayBadge.innerHTML = dateHtml;
+
+    const daftarStr = (petugasArr && petugasArr.length > 0)
+      ? petugasArr.join(' • ')
+      : 'Jadwal petugas belum tersedia.';
+    if (listText) listText.textContent = daftarStr;
+
+    if (cardBox) {
+      requestAnimationFrame(function() {
+        cardBox.classList.add('slide-down-show');
+      });
+    }
+  }
+
+  function loadRondaNotification() {
+    const dayKeys = ["MINGGU", "SENIN", "SELASA", "RABU", "KAMIS", "JUM'AT", "SABTU"];
+    const now = new Date();
+    const todayKey = dayKeys[now.getDay()];
+    const hData = getFullJavaneseDateStr(now);
+    const dateHtml = hData.full;
+
+    const cb = 'rt2RondaNotifCb_' + Date.now();
+    window[cb] = function(json) {
+      try {
+        const table = json && json.table ? json.table : {};
+        const gridRows = [];
+        if (Array.isArray(table.cols)) {
+          gridRows.push(table.cols.map(c => (c && c.label ? String(c.label).toUpperCase().trim() : '')));
+        }
+        if (Array.isArray(table.rows)) {
+          table.rows.forEach(r => {
+            if (r && Array.isArray(r.c)) {
+              gridRows.push(r.c.map(cell => (cell && cell.v != null ? String(cell.v).trim() : '')));
+            }
+          });
+        }
+
+        let targetCol = -1;
+        let headerRow = -1;
+        const norm = (s) => {
+          const clean = s.replace(/[\u2019`']/g, "'").replace(/\s+/g, ' ');
+          return clean === 'JUMAT' ? "JUM'AT" : clean;
+        };
+
+        for (let r = 0; r < gridRows.length; r++) {
+          for (let c = 0; c < gridRows[r].length; c++) {
+            if (norm(gridRows[r][c]) === todayKey) {
+              targetCol = c;
+              headerRow = r;
+              break;
+            }
+          }
+          if (targetCol !== -1) break;
+        }
+
+        const petugas = [];
+        if (targetCol !== -1) {
+          for (let r = headerRow + 1; r < gridRows.length; r++) {
+            const nama = (gridRows[r][targetCol] || '').trim();
+            if (nama && nama !== '-') petugas.push(nama);
+          }
+        }
+
+        if (petugas.length > 0) {
+          renderRondaNotif(petugas, dateHtml);
+        } else {
+          renderRondaNotif(FALLBACK_RONDA[todayKey] || [], dateHtml);
+        }
+      } catch (e) {
+        renderRondaNotif(FALLBACK_RONDA[todayKey] || [], dateHtml);
+      }
+      delete window[cb];
+    };
+
+    const s = document.createElement('script');
+    s.src = 'https://docs.google.com/spreadsheets/d/' + RONDA_SHEET_ID + '/gviz/tq?sheet=' + encodeURIComponent(RONDA_SHEET_NAME) + '&gid=' + RONDA_SHEET_GID + '&tqx=out:json;responseHandler:' + cb;
+    s.onerror = function() {
+      renderRondaNotif(FALLBACK_RONDA[todayKey] || [], dateHtml);
+    };
+    document.body.appendChild(s);
+  }
+
+  /* =========================================================================
+     WIDGET CUACA (OPEN-METEO API + AUTO GPS)
+     ========================================================================= */
+  function mapWmoWeather(code) {
+    const c = Number(code);
+    if (c === 0) return { desc: 'Cerah', emoji: '☀️' };
+    if (c === 1) return { desc: 'Cerah Berawan', emoji: '🌤️' };
+    if (c === 2) return { desc: 'Berawan Sebagian', emoji: '⛅' };
+    if (c === 3) return { desc: 'Berawan', emoji: '☁️' };
+    if (c === 45 || c === 48) return { desc: 'Berkabut', emoji: '🌫️' };
+    if (c >= 51 && c <= 57) return { desc: 'Gerimis', emoji: '🌦️' };
+    if (c >= 61 && c <= 65) return { desc: 'Hujan Ringan', emoji: '🌧️' };
+    if (c >= 66 && c <= 67) return { desc: 'Hujan Dingin', emoji: '🌧️' };
+    if (c >= 80 && c <= 82) return { desc: 'Hujan Lokal', emoji: '🌦️' };
+    if (c >= 95) return { desc: 'Hujan Petir', emoji: '⛈️' };
+    return { desc: 'Cerah Berawan', emoji: '🌤️' };
+  }
+
+  function degToCompass(deg) {
+    const dirs = ['Utara', 'Timur Laut', 'Timur', 'Tenggara', 'Selatan', 'Barat Daya', 'Barat', 'Barat Laut'];
+    return dirs[Math.round(((Number(deg) % 360) / 45)) % 8];
+  }
+
+  function renderWxCard() {
+    const w = window.RT2_STORE.wx;
+    const locEl = document.getElementById('rt2WxLocShort');
+    const tempEl = document.getElementById('rt2WxTemp');
+    const descEl = document.getElementById('rt2WxDesc');
+    const icoEl = document.getElementById('rt2WxEmoji');
+
+    if (locEl) locEl.textContent = w.lokasiNama;
+    if (w.current) {
+      const info = mapWmoWeather(w.current.code);
+      if (icoEl) icoEl.textContent = info.emoji;
+      if (tempEl) tempEl.textContent = Math.round(w.current.temp) + '°C';
+      if (descEl) descEl.textContent = info.desc;
+    }
+  }
+
+  async function fetchFastWeather(lat, lon) {
+    try {
+      const apiUrl = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
+        '&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m' +
+        '&hourly=temperature_2m,weather_code&timezone=Asia%2FJakarta&forecast_days=1';
+      const res = await fetch(apiUrl);
+      if (!res.ok) throw new Error('Weather API failed');
+      const data = await res.json();
+
+      if (data && data.current) {
+        window.RT2_STORE.wx.current = {
+          temp: data.current.temperature_2m,
+          humidity: data.current.relative_humidity_2m,
+          code: data.current.weather_code,
+          windSpeed: data.current.wind_speed_10m,
+          windDir: degToCompass(data.current.wind_direction_10m)
+        };
+      }
+
+      if (data && data.hourly && Array.isArray(data.hourly.time)) {
+        const nowHour = new Date().getHours();
+        const items = [];
+        for (let i = 0; i < data.hourly.time.length; i++) {
+          const hr = parseInt(data.hourly.time[i].slice(11, 13), 10);
+          if (hr >= nowHour && items.length < 7) {
+            items.push({
+              jam: data.hourly.time[i].slice(11, 16) + ' WIB',
+              temp: Math.round(data.hourly.temperature_2m[i]),
+              code: data.hourly.weather_code[i]
+            });
+          }
+        }
+        window.RT2_STORE.wx.hourly = items;
+      }
+
+      renderWxCard();
+    } catch (e) {
+      window.RT2_STORE.wx.current = { temp: 29, humidity: 74, code: 2, windSpeed: 11, windDir: 'Tenggara' };
+      renderWxCard();
+    }
+  }
+
+  function initAutoLocationWeather(forcePrompt) {
+    const locEl = document.getElementById('rt2WxLocShort');
+    if (locEl && forcePrompt) locEl.textContent = 'Mendeteksi GPS...';
+
+    if (!navigator.geolocation) {
+      fetchFastWeather(window.RT2_STORE.wx.lat, window.RT2_STORE.wx.lon);
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      function(pos) {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+        window.RT2_STORE.wx.lat = lat;
+        window.RT2_STORE.wx.lon = lon;
+        window.RT2_STORE.wx.sumberLokasi = 'GPS Perangkat (' + lat.toFixed(4) + ', ' + lon.toFixed(4) + ')';
+
+        fetchFastWeather(lat, lon);
+
+        fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat + '&longitude=' + lon + '&localityLanguage=id')
+          .then(function(r) { return r.json(); })
+          .then(function(geo) {
+            if (geo) {
+              const kel = geo.locality || '';
+              const kec = geo.city || geo.principalSubdivision || '';
+              if (kel || kec) {
+                window.RT2_STORE.wx.lokasiNama = [kel, kec].filter(Boolean).join(', ');
+                window.RT2_STORE.wx.kotaProv = [geo.city, geo.principalSubdivision].filter(Boolean).join(', ');
+                renderWxCard();
+              }
+            }
+          })
+          .catch(function() {});
+      },
+      function() {
+        window.RT2_STORE.wx.sumberLokasi = 'Balecatur, Gamping (GPS nonaktif)';
+        fetchFastWeather(window.RT2_STORE.wx.lat, window.RT2_STORE.wx.lon);
+      },
+      { enableHighAccuracy: false, timeout: 5000, maximumAge: 600000 }
+    );
+  }
+
+  window.rt2RefreshWxGps = function() {
+    initAutoLocationWeather(true);
+    setTimeout(function() {
+      if (modalOverlay && modalOverlay.classList.contains('open')) {
+        window.rt2OpenWxModal();
+      }
+    }, 1000);
+  };
+
+  window.rt2OpenWxModal = function() {
+    if (!modalOverlay) return;
+    ensurePortalLayers();
+
+    const winEl = document.getElementById('rt2ModalWindow');
+    const bodyEl = document.getElementById('rt2ModalScrollBody');
+    if (!winEl || !bodyEl) return;
+    winEl.classList.remove('media-bare');
+
+    const w = window.RT2_STORE.wx;
+    const cur = w.current || { temp: '-', humidity: '-', windSpeed: '-', windDir: '-', code: 2 };
+    const info = mapWmoWeather(cur.code);
+
+    const rowsHtml = (w.hourly || []).map(function(h) {
+      const hInfo = mapWmoWeather(h.code);
+      return '<div class="rt2-wx-fc-row">' +
+        '<span class="rt2-wx-fc-time">' + h.jam + '</span>' +
+        '<span class="rt2-wx-fc-desc">' + hInfo.emoji + ' <span>' + hInfo.desc + '</span></span>' +
+        '<span class="rt2-wx-fc-temp">' + h.temp + '°C</span>' +
+      '</div>';
+    }).join('');
+
+    bodyEl.innerHTML =
+      '<div class="rt2-wx-modal-wrap">' +
+        '<div class="rt2-wx-modal-hero">' +
+          '<div style="min-width:0;flex:1;">' +
+            '<div class="rt2-wx-loc-title">' + w.lokasiNama + '</div>' +
+            '<div class="rt2-wx-loc-sub">' + w.kotaProv + '</div>' +
+            '<div class="rt2-wx-loc-sub" style="margin-top:4px;color:#bef264;">' + w.sumberLokasi + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="rt2-wx-temp-big">' + info.emoji + ' ' + Math.round(cur.temp) + '°C</div>' +
+            '<div class="rt2-wx-cond-lbl">' + info.desc + '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="rt2-wx-stats-grid">' +
+          '<div class="rt2-wx-stat-box">' +
+            '<span class="rt2-wx-stat-lbl">Kelembapan</span>' +
+            '<span class="rt2-wx-stat-val">' + cur.humidity + '%</span>' +
+          '</div>' +
+          '<div class="rt2-wx-stat-box">' +
+            '<span class="rt2-wx-stat-lbl">Kecepatan Angin</span>' +
+            '<span class="rt2-wx-stat-val">' + cur.windSpeed + ' km/j</span>' +
+          '</div>' +
+          '<div class="rt2-wx-stat-box">' +
+            '<span class="rt2-wx-stat-lbl">Arah Angin</span>' +
+            '<span class="rt2-wx-stat-val">' + (cur.windDir || '-') + '</span>' +
+          '</div>' +
+        '</div>' +
+
+        '<div style="font-size:0.78rem;font-weight:600;color:var(--text-main);">Prakiraan Cuaca Per Jam Hari Ini (by BMKG)</div>' +
+        '<div class="rt2-wx-forecast-list">' +
+          (rowsHtml || '<div class="rt2-empty-state">Data prakiraan per jam belum tersedia.</div>') +
+        '</div>' +
+
+        '<button type="button" class="rt2-wx-gps-btn" onclick="rt2RefreshWxGps()">' +
+          '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>' +
+          '<span>Perbarui Lokasi GPS Perangkat</span>' +
+        '</button>' +
+      '</div>';
+
+    modalOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  /* =========================================================================
+     HELPER GOOGLE CALENDAR LINK & FORMAT BAGIKAN WA
+     ========================================================================= */
+  function buildGoogleCalendarUrl(ag) {
+    const bulanMap = {
+      januari: 1, jan: 1, februari: 2, feb: 2, maret: 3, mar: 3,
+      april: 4, apr: 4, mei: 5, juni: 6, jun: 6, juli: 7, jul: 7,
+      agustus: 8, agu: 8, agt: 8, september: 9, sep: 9,
+      oktober: 10, okt: 10, november: 11, nov: 11, desember: 12, des: 12
+    };
+
+    const now = new Date();
+    let y = now.getFullYear();
+    let m = now.getMonth() + 1;
+    let d = now.getDate();
+
+    const dateMatch = String(ag.hariTgl || '').match(/(\d{1,2})\s+([a-zA-Z]+)\s+(\d{4})/);
+    if (dateMatch) {
+      d = parseInt(dateMatch[1], 10);
+      const monKey = dateMatch[2].toLowerCase();
+      if (bulanMap[monKey]) m = bulanMap[monKey];
+      y = parseInt(dateMatch[3], 10);
+    }
+
+    let startH = 19, startMin = 30;
+    let endH = 21, endMin = 30;
+    const timeMatches = String(ag.pukul || '').match(/(\d{1,2})[:.](\d{2})/g);
+    if (timeMatches && timeMatches.length > 0) {
+      const p1 = timeMatches[0].split(/[:.]/);
+      startH = parseInt(p1[0], 10);
+      startMin = parseInt(p1[1], 10);
+      if (timeMatches.length > 1) {
+        const p2 = timeMatches[1].split(/[:.]/);
+        endH = parseInt(p2[0], 10);
+        endMin = parseInt(p2[1], 10);
+      } else {
+        endH = (startH + 2) % 24;
+        endMin = startMin;
+      }
+    }
+
+    const pad = (n) => String(n).padStart(2, '0');
+    const datePart = '' + y + pad(m) + pad(d);
+    const startStr = datePart + 'T' + pad(startH) + pad(startMin) + '00';
+    const endStr = datePart + 'T' + pad(endH) + pad(endMin) + '00';
+
+    const detailsText =
+      'Kategori : ' + (ag.category || '-') + '\n' +
+      'Hari/Tgl. : ' + (ag.hariTgl || '-') + '\n' +
+      'Tempat : ' + (ag.tempat || '-') + '\n' +
+      'Pukul : ' + (ag.pukul || '-') + '\n' +
+      'Acara : ' + String(ag.acara || '-').replace(/\n/g, ', ') + '\n' +
+      'Catatan : ' + (ag.catatan || '-') + '\n\n' +
+      'Sumber: https://www.rt2pasekanlor.id/';
+
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&text=' + encodeURIComponent(ag.title || 'Kegiatan Warga Tlogo') +
+      '&dates=' + startStr + '/' + endStr +
+      '&ctz=Asia/Jakarta' +
+      '&location=' + encodeURIComponent(ag.tempat || 'RT 2 Pasekan Lor') +
+      '&details=' + encodeURIComponent(detailsText);
+  }
+
+  function buildWhatsAppShareUrl(ag) {
+    const rawTitle = String(ag.title || '').trim();
+    const parenMatch = rawTitle.match(/^(.*?)\s*(\([^)]+\))\s*$/);
+    let titleHeader = '*' + rawTitle + '*';
+    if (parenMatch && parenMatch[1]) {
+      titleHeader = '*' + parenMatch[1].trim() + '*\n*' + parenMatch[2].trim() + '*';
+    }
+
+    const waMessage =
+      titleHeader + '\n' +
+      '- Hari/Tgl. : *' + (ag.hariTgl || '-') + '*\n' +
+      '- Tempat : *' + (ag.tempat || '-') + '*\n' +
+      '- Pukul : ' + (ag.pukul || '-') + '\n' +
+      '- Acara : ' + String(ag.acara || '-').replace(/\n/g, ', ') + '\n' +
+      '- Catatan : ' + (ag.catatan || '-') + '\n\n' +
+      '> _Sumber: https://www.rt2pasekanlor.id/_';
+
+    return 'https://api.whatsapp.com/send?text=' + encodeURIComponent(waMessage);
+  }
+
+  /* =========================================================================
+     STATUS AGENDA, PARSER & FEED BLOGGER
+     ========================================================================= */
+  function computeAgendaStatusFromBlogText(hariTglText, pukulText) {
+    const bulanMap = {
+      januari: 0, jan: 0, februari: 1, feb: 1, maret: 2, mar: 2,
+      april: 3, apr: 3, mei: 4, juni: 5, jun: 5, juli: 6, jul: 6,
+      agustus: 7, agu: 7, agt: 7, september: 8, sep: 8,
+      oktober: 9, okt: 9, november: 10, nov: 10, desember: 11, des: 11
+    };
+
+    const now = new Date();
+    const todayDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    let eventDate = null;
+    const m = String(hariTglText || '').match(/(\d{1,2})\s+([a-zA-Z]+)\s+(\d{4})/);
+    if (m) {
+      const day = parseInt(m[1], 10);
+      const monName = m[2].toLowerCase();
+      const year = parseInt(m[3], 10);
+      if (bulanMap[monName] !== undefined) {
+        eventDate = new Date(year, bulanMap[monName], day);
+      }
+    }
+
+    const redDotHtml = '<span style="width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block;"></span>';
+
+    if (!eventDate) {
+      return { label: 'Belum Terlaksana', cls: 'upcoming', iconHtml: redDotHtml };
+    }
+
+    if (eventDate.getTime() > todayDate.getTime()) {
+      return { label: 'Belum Terlaksana', cls: 'upcoming', iconHtml: redDotHtml };
+    }
+
+    if (eventDate.getTime() < todayDate.getTime()) {
+      return {
+        label: 'Acara Selesai',
+        cls: 'done',
+        iconHtml: '<svg viewBox="0 0 24 24" width="11" height="11"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>'
+      };
+    }
+
+    const timeMatches = String(pukulText || '').match(/(\d{1,2})[:.](\d{2})/g);
+    if (timeMatches && timeMatches.length > 0) {
+      const startParts = timeMatches[0].split(/[:.]/);
+      const startMinutes = parseInt(startParts[0], 10) * 60 + parseInt(startParts[1], 10);
+      const nowMinutes = now.getHours() * 60 + now.getMinutes();
+
+      let endMinutes = 24 * 60;
+      if (timeMatches.length > 1) {
+        const endParts = timeMatches[1].split(/[:.]/);
+        endMinutes = parseInt(endParts[0], 10) * 60 + parseInt(endParts[1], 10);
+      }
+
+      if (nowMinutes >= startMinutes && nowMinutes <= endMinutes) {
+        return {
+          label: 'Sedang Berlangsung',
+          cls: 'ongoing',
+          iconHtml: '<span class="rt2-lamp-dot fast"></span>'
+        };
+      } else if (nowMinutes > endMinutes) {
+        return {
+          label: 'Acara Selesai',
+          cls: 'done',
+          iconHtml: '<svg viewBox="0 0 24 24" width="11" height="11"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>'
+        };
+      }
+    }
+
+    return {
+      label: 'Acara Hari ini',
+      cls: 'today',
+      iconHtml: '<span class="rt2-lamp-dot slow"></span>'
+    };
+  }
+
+  function formatMultilineField(rawVal) {
+    if (!rawVal) return '-';
+    const cleaned = String(rawVal)
+      .replace(/\u200B/g, '')
+      .replace(/\s+(\d+\.\s)/g, '\n$1')
+      .trim();
+    const lines = cleaned.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    return lines.join('<br>');
+  }
+
+  function extractEntryMedia(entry, fallback) {
+    const html = (entry.content ? entry.content.$t : '') + ' ' + (entry.summary ? entry.summary.$t : '');
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    const imgs = Array.from(div.querySelectorAll('img')).map(function(i) {
+      return i.getAttribute('src') || i.src || '';
+    }).filter(Boolean);
+
+    let thumb = imgs[0] || '';
+
+    if (!thumb && entry.media$thumbnail && entry.media$thumbnail.url) {
+      thumb = entry.media$thumbnail.url
+        .replace(/\/[swh]\d+(-[a-zA-Z0-9-]+)?\//gi, '/s1000/')
+        .replace(/\=[swh]\d+(-[a-zA-Z0-9-]+)?/gi, '=s1000');
+    }
+    if (!thumb) {
+      const urlMatch = html.match(/https?:\/\/[^\s"'<>]+\.(?:jpg|jpeg|png|webp|gif)(?:\?[^\s"'<>]*)?/i);
+      if (urlMatch) thumb = urlMatch[0];
+    }
+
+    let videoUrl = '';
+    let ytId = '';
+
+    const ytMatch = html.match(/(?:youtube\.com\/(?:embed\/|shorts\/|watch\?v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    if (ytMatch) {
+      ytId = ytMatch[1];
+      videoUrl = 'https://www.youtube.com/embed/' + ytId;
+    }
+
+    if (!videoUrl) {
+      const bloggerIframe = div.querySelector('iframe.BLOG_video_class, iframe[src*="blogger.com/video.g"], iframe[src*="youtube.com"], iframe[src*="youtu.be"], iframe[src*="drive.google.com"], iframe[src*="vimeo.com"], iframe[src*="video"]');
+      if (bloggerIframe) {
+        videoUrl = bloggerIframe.getAttribute('src') || bloggerIframe.src || '';
+      }
+    }
+
+    if (!videoUrl) {
+      const vidEl = div.querySelector('video source, video, embed[src*="video"]');
+      if (vidEl) {
+        videoUrl = vidEl.getAttribute('src') || vidEl.src || '';
+      } else {
+        const gdriveMatch = html.match(/https?:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+        if (gdriveMatch) {
+          videoUrl = 'https://drive.google.com/file/d/' + gdriveMatch[1] + '/preview';
+        } else {
+          const rawVidMatch = html.match(/https?:\/\/[^\s"'<>]+\.(?:mp4|webm|ogg|mov)(?:\?[^\s"'<>]*)?/i);
+          if (rawVidMatch) videoUrl = rawVidMatch[0];
+        }
+      }
+    }
+
+    if (!thumb && ytId) {
+      thumb = 'https://i.ytimg.com/vi/' + ytId + '/hqdefault.jpg';
+    }
+    if (!thumb) thumb = fallback;
+
+    return {
+      thumb: thumb,
+      imgs: imgs,
+      isVideo: Boolean(videoUrl),
+      videoUrl: videoUrl,
+      html: html
+    };
+  }
+
+  function parseBloggerEntryToAgenda(entry) {
+    const title = entry.title.$t;
+    const media = extractEntryMedia(entry, TRANSPARENT_PIXEL);
+
+    const temp = document.createElement('div');
+    temp.innerHTML = media.html;
+    temp.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+    temp.querySelectorAll('p, div, li, tr, h1, h2, h3, h4, h5, h6').forEach(el => {
+      el.insertAdjacentText('afterend', '\n');
+    });
+
+    const rawText = (temp.innerText || temp.textContent || '')
+      .replace(/\u00A0/g, ' ')
+      .replace(/\u200B/g, '');
+
+    const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+    const keyPatterns = [
+      { key: 'kategori', regex: /^kategori\s*[:：]\s*(.*)$/i },
+      { key: 'haritgl', regex: /^(?:hari\s*\/\s*tgl\.?|hari\s*tanggal|tanggal)\s*[:：]\s*(.*)$/i },
+      { key: 'tempat', regex: /^(?:tempat|lokasi)\s*[:：]\s*(.*)$/i },
+      { key: 'pukul', regex: /^(?:pukul|jam|waktu)\s*[:：]\s*(.*)$/i },
+      { key: 'acara', regex: /^(?:acara|agenda)\s*[:：]\s*(.*)$/i },
+      { key: 'catatan', regex: /^(?:catatan|keterangan)\s*[:：]\s*(.*)$/i },
+      { key: 'hasil', regex: /^(?:hasil\s*kegiatan|hasil\s*acara|laporan)\s*[:：]\s*(.*)$/i },
+      { key: 'dokumentasi', regex: /^dokumentasi\s*[:：]\s*(.*)$/i }
+    ];
+
+    const parsed = {
+      kategori: '',
+      haritgl: '',
+      tempat: '',
+      pukul: '',
+      acara: '',
+      catatan: '',
+      hasil: '',
+      dokumentasi: ''
+    };
+
+    let currentKey = null;
+    lines.forEach(function(line) {
+      let matched = false;
+      keyPatterns.forEach(function(kp) {
+        if (matched) return;
+        const m = line.match(kp.regex);
+        if (m) {
+          currentKey = kp.key;
+          const inlineVal = (m[1] || '').trim();
+          if (inlineVal) {
+            parsed[currentKey] = parsed[currentKey] ? (parsed[currentKey] + '\n' + inlineVal) : inlineVal;
+          }
+          matched = true;
+        }
+      });
+      if (!matched && currentKey) {
+        parsed[currentKey] = parsed[currentKey] ? (parsed[currentKey] + '\n' + line) : line;
+      }
+    });
+
+    const isIbu = (parsed.kategori + ' ' + title).toLowerCase().indexOf('ibu') !== -1;
+    const defaultCat = isIbu ? 'Pertemuan Ibu RT 2' : 'Pertemuan RT 2';
+
+    return {
+      title: title,
+      category: parsed.kategori || defaultCat,
+      thumb: media.thumb,
+      isVideo: media.isVideo,
+      videoUrl: media.videoUrl,
+      hariTgl: parsed.haritgl || '-',
+      tempat: parsed.tempat || '-',
+      pukul: parsed.pukul || '-',
+      acara: parsed.acara || title,
+      catatan: parsed.catatan || '-',
+      hasilKegiatan: parsed.hasil || '-',
+      dokumentasiText: parsed.dokumentasi || '',
+      photos: media.imgs
+    };
+  }
+
+  function stripDuplicateMediaAndLinks(htmlStr) {
+    const div = document.createElement('div');
+    div.innerHTML = htmlStr || '';
+    div.querySelectorAll('img').forEach(img => img.remove());
+    div.querySelectorAll('a').forEach(function(a) {
+      if (a.querySelector('video, iframe')) {
+        const span = document.createElement('span');
+        span.innerHTML = a.innerHTML;
+        a.replaceWith(span);
+      }
+    });
+    div.querySelectorAll('iframe, video').forEach(function(el) {
+      el.removeAttribute('width');
+      el.removeAttribute('height');
+      if (el.tagName.toLowerCase() === 'video') {
+        el.setAttribute('controls', 'controls');
+        el.setAttribute('playsinline', 'playsinline');
+      } else {
+        el.setAttribute('allowfullscreen', 'allowfullscreen');
+      }
+    });
+    return div.innerHTML;
+  }
+
+  function getActiveFeedPrefix() {
+    const host = window.location.hostname || '';
+    if (host.indexOf('rt2pasekanlor') !== -1) {
+      return '/feeds/posts/default/-/';
+    }
+    return 'https://www.rt2pasekanlor.id/feeds/posts/default/-/';
+  }
+
+  function entryMatchesLabel(entry, targetLabels) {
+    if (!entry || !Array.isArray(entry.category)) return false;
+    const terms = entry.category.map(function(c) { return String(c.term || '').trim().toLowerCase(); }).filter(Boolean);
+    return targetLabels.some(function(lbl) {
+      return terms.indexOf(String(lbl).trim().toLowerCase()) !== -1;
+    });
+  }
+
+  function fetchBloggerLabel(labelLower, labelCap, maxResults, onDone) {
+    const prefix = getActiveFeedPrefix();
+    let resultsMap = {};
+    let finishedCount = 0;
+    const allowedLabels = [labelLower, labelCap];
+
+    function handleFeed(data) {
+      const entries = (data && data.feed && data.feed.entry) || [];
+      entries.forEach(function(entry) {
+        if (!entryMatchesLabel(entry, allowedLabels)) return;
+        const id = entry.id ? entry.id.$t : entry.title.$t;
+        resultsMap[id] = entry;
+      });
+      finishedCount++;
+      if (finishedCount >= 2) {
+        const list = Object.values(resultsMap).sort(function(a, b) {
+          const tA = a.published ? new Date(a.published.$t).getTime() : 0;
+          const tB = b.published ? new Date(b.published.$t).getTime() : 0;
+          return tB - tA;
+        });
+        onDone(list);
+      }
+    }
+
+    const cb1 = 'rt2LblA_' + labelLower + '_' + Date.now();
+    const cb2 = 'rt2LblB_' + labelLower + '_' + (Date.now() + 1);
+    window[cb1] = function(d) { delete window[cb1]; handleFeed(d); };
+    window[cb2] = function(d) { delete window[cb2]; handleFeed(d); };
+
+    const s1 = document.createElement('script');
+    s1.src = prefix + encodeURIComponent(labelLower) + '?alt=json-in-script&max-results=' + maxResults + '&callback=' + cb1;
+    s1.onerror = function() { handleFeed(null); };
+    document.body.appendChild(s1);
+
+    const s2 = document.createElement('script');
+    s2.src = prefix + encodeURIComponent(labelCap) + '?alt=json-in-script&max-results=' + maxResults + '&callback=' + cb2;
+    s2.onerror = function() { handleFeed(null); };
+    document.body.appendChild(s2);
+  }
+
+  /* =========================================================================
+     PARSER LAPAK WARGA (SINKRON DENGAN HALAMAN /LAPAK + DETEKSI FOTO AMAN)
+     ========================================================================= */
+  function cleanSpaces(str) {
+    return String(str || '')
+      .replace(/[\u00A0\u200B-\u200D\uFEFF]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function formatRupiah(raw) {
+    if (!raw) return '';
+    const clean = cleanSpaces(raw);
+    if (!clean) return '';
+    if (/^rp\.?\s*/i.test(clean)) {
+      return clean.replace(/^rp\.?\s*/i, 'Rp ');
+    }
+    return 'Rp ' + clean;
+  }
+
+  function isPriceLine(str) {
+    const s = cleanSpaces(str);
+    if (!s) return false;
+    return /^(?:rp\.?\s*)?\d{1,3}(?:[.,]\d{3})+(?:\s*\/\s*[a-zA-Z0-9\s]+)?$/i.test(s) ||
+           /^(?:rp\.?\s*)\d+(?:[.,]\d+)*(?:\s*\/\s*[a-zA-Z0-9\s]+)?$/i.test(s);
+  }
+
+  function isHorizontalDivider(el) {
+    if (!el || el.nodeType !== 1) return false;
+    const tag = el.tagName;
+    if (tag === 'HR') return true;
+    const style = (el.getAttribute('style') || '').toLowerCase();
+    if (/border-top|border-bottom/.test(style) && !cleanSpaces(el.textContent) && !el.querySelector('img')) {
+      return true;
+    }
+    const txt = cleanSpaces(el.textContent);
+    if (/^[=\-_─—]{3,}$/.test(txt) && !el.querySelector('img')) {
+      return true;
+    }
+    return false;
+  }
+
+  function getImgSrc(imgEl) {
+    if (!imgEl) return '';
+    const raw = imgEl.getAttribute('src') || imgEl.getAttribute('data-src') || imgEl.src || '';
+    if (!raw) return '';
+    if (raw.startsWith('//')) return 'https:' + raw;
+    return raw;
+  }
+
+  function loadExternalLapakFeed(callback) {
+    const cbName = 'rt2LapakExt_' + Date.now();
+    window[cbName] = function(data) {
+      delete window[cbName];
+      const entries = (data && data.feed && data.feed.entry) || [];
+      const mapped = entries.map(function(entry) {
+        const isiHtml = entry.content ? entry.content.$t : (entry.summary ? entry.summary.$t : '');
+        const doc = new DOMParser().parseFromString(isiHtml, 'text/html');
+
+        const tokens = [];
+        let lineBuf = '';
+
+        function flushLineBuf() {
+          const cleaned = cleanSpaces(lineBuf);
+          if (cleaned) tokens.push({ type: 'text', value: cleaned });
+          lineBuf = '';
+        }
+
+        const blockTags = new Set(['DIV', 'P', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'LI', 'TR', 'BLOCKQUOTE', 'SECTION', 'ARTICLE']);
+
+        function walkNode(node) {
+          if (node.nodeType === 3) {
+            const parts = node.nodeValue.split('\n');
+            parts.forEach(function(part, idx) {
+              if (idx > 0) flushLineBuf();
+              lineBuf += part;
+            });
+            return;
+          }
+          if (node.nodeType !== 1) return;
+          const tag = node.tagName;
+
+          if (isHorizontalDivider(node)) {
+            flushLineBuf();
+            tokens.push({ type: 'divider' });
+            return;
+          }
+          if (tag === 'BR') {
+            flushLineBuf();
+            return;
+          }
+          if (tag === 'IMG') {
+            flushLineBuf();
+            const src = getImgSrc(node);
+            if (src) tokens.push({ type: 'img', src: src });
+            return;
+          }
+          if (tag === 'UL' || tag === 'OL') {
+            flushLineBuf();
+            const items = Array.from(node.querySelectorAll('li'))
+              .map(function(li) { return cleanSpaces(li.textContent); })
+              .filter(Boolean);
+            if (items.length > 0) tokens.push({ type: 'list', items: items });
+            return;
+          }
+
+          const isBlock = blockTags.has(tag);
+          if (isBlock) flushLineBuf();
+          Array.from(node.childNodes).forEach(walkNode);
+          if (isBlock) flushLineBuf();
+        }
+
+        Array.from(doc.body.childNodes).forEach(walkNode);
+        flushLineBuf();
+
+        const sections = [[]];
+        tokens.forEach(function(tok) {
+          if (tok.type === 'divider') {
+            if (sections[sections.length - 1].length > 0) sections.push([]);
+          } else {
+            sections[sections.length - 1].push(tok);
+          }
+        });
+        const validSections = sections.filter(function(s) { return s.length > 0; });
+
+        let namaToko = '';
+        let deskripsi = '';
+        let alamat = '';
+        let waText = '';
+        let katDariTeks = '';
+        let thumbToko = '';
+        const melayaniItems = [];
+        const produkArray = [];
+
+        let mode = 'info';
+        let currentProd = null;
+        let pendingInfoField = '';
+
+        function pushCurrentProd() {
+          if (currentProd && (currentProd.nama || currentProd.thumb)) {
+            produkArray.push({
+              thumb: currentProd.thumb || thumbToko || TRANSPARENT_PIXEL,
+              nama: currentProd.nama || 'Produk Warga',
+              harga: formatRupiah(currentProd.harga),
+              keterangan: currentProd.keterangan.join(' • ')
+            });
+          }
+          currentProd = null;
+        }
+
+        validSections.forEach(function(secTokens) {
+          const firstTextTok = secTokens.find(function(t) { return t.type === 'text'; });
+          if (firstTextTok && /^melayani\s*[:\-]?$/i.test(firstTextTok.value)) {
+            pushCurrentProd();
+            mode = 'melayani';
+            pendingInfoField = '';
+          } else if (firstTextTok && /^etalase\s*produk\s*[:\-]?$/i.test(firstTextTok.value)) {
+            pushCurrentProd();
+            mode = 'etalase';
+            pendingInfoField = '';
+          } else if (mode === 'etalase') {
+            pushCurrentProd();
+            currentProd = { nama: '', harga: '', keterangan: [], thumb: '' };
+          }
+
+          secTokens.forEach(function(tok) {
+            if (tok.type === 'img') {
+              pendingInfoField = '';
+              if (mode === 'info' && !thumbToko) {
+                thumbToko = tok.src;
+              } else if (mode === 'etalase') {
+                if (!currentProd) {
+                  currentProd = { nama: '', harga: '', keterangan: [], thumb: tok.src };
+                } else if (!currentProd.thumb) {
+                  currentProd.thumb = tok.src;
+                } else {
+                  pushCurrentProd();
+                  currentProd = { nama: '', harga: '', keterangan: [], thumb: tok.src };
+                }
+              }
+              return;
+            }
+
+            if (tok.type === 'list') {
+              pendingInfoField = '';
+              if (mode === 'melayani' || mode === 'info') {
+                melayaniItems.push.apply(melayaniItems, tok.items);
+              } else if (mode === 'etalase' && currentProd) {
+                currentProd.keterangan.push.apply(currentProd.keterangan, tok.items);
+              }
+              return;
+            }
+
+            if (tok.type === 'text') {
+              const line = tok.value;
+              if (/(foto toko di bawah|foto produk di bawah|\(upload)/i.test(line)) return;
+
+              if (/^melayani\s*[:\-]?$/i.test(line)) {
+                pushCurrentProd();
+                mode = 'melayani';
+                pendingInfoField = '';
+                return;
+              }
+              if (/^etalase\s*produk\s*[:\-]?$/i.test(line)) {
+                pushCurrentProd();
+                mode = 'etalase';
+                pendingInfoField = '';
+                return;
+              }
+
+              if (mode === 'info') {
+                let m;
+                if ((m = line.match(/^(?:Nama\s*Lapak|Nama\s*Toko)\s*[:\-]\s*(.*)$/i))) {
+                  const val = m[1].trim();
+                  if (val) { namaToko = val; pendingInfoField = ''; }
+                  else { pendingInfoField = 'nama'; }
+                  return;
+                }
+                if ((m = line.match(/^Deskripsi\s*[:\-]\s*(.*)$/i))) {
+                  const val = m[1].trim();
+                  if (val) { deskripsi = val; pendingInfoField = ''; }
+                  else { pendingInfoField = 'deskripsi'; }
+                  return;
+                }
+                if ((m = line.match(/^Alamat\s*[:\-]\s*(.*)$/i))) {
+                  const val = m[1].trim();
+                  if (val) { alamat = val; pendingInfoField = ''; }
+                  else { pendingInfoField = 'alamat'; }
+                  return;
+                }
+                if ((m = line.match(/^(?:No\.?\s*WhatsApp|Nomor\s*WhatsApp|No\.?\s*WA|WhatsApp|WA)\s*[:\-]\s*(.*)$/i))) {
+                  const val = m[1].trim();
+                  if (val) { waText = val; pendingInfoField = ''; }
+                  else { pendingInfoField = 'wa'; }
+                  return;
+                }
+                if ((m = line.match(/^Kategori\s*[:\-]\s*(.*)$/i))) {
+                  const val = m[1].trim();
+                  if (val) { katDariTeks = val; pendingInfoField = ''; }
+                  else { pendingInfoField = 'kategori'; }
+                  return;
+                }
+                if ((m = line.match(/^Melayani\s*[:\-]\s*(.+)$/i))) {
+                  melayaniItems.push.apply(melayaniItems, m[1].split(/[,;]/).map(function(s) { return s.trim(); }).filter(Boolean));
+                  pendingInfoField = '';
+                  return;
+                }
+
+                if (pendingInfoField) {
+                  if (pendingInfoField === 'nama') namaToko = line;
+                  else if (pendingInfoField === 'deskripsi') deskripsi = line;
+                  else if (pendingInfoField === 'alamat') alamat = line;
+                  else if (pendingInfoField === 'wa') waText = line;
+                  else if (pendingInfoField === 'kategori') katDariTeks = line;
+                  pendingInfoField = '';
+                  return;
+                }
+              }
+
+              if (mode === 'melayani') {
+                const cleanedItem = line.replace(/^[•\-*]\s*/, '').trim();
+                if (cleanedItem) melayaniItems.push(cleanedItem);
+                return;
+              }
+
+              if (mode === 'etalase') {
+                let m;
+                if ((m = line.match(/^(?:Produk\s*Lain\s*\d+|Nama\s*Produk|Produk)\s*[:\-]\s*(.*)$/i))) {
+                  if (currentProd && (currentProd.nama || currentProd.thumb)) {
+                    pushCurrentProd();
+                  }
+                  currentProd = { nama: m[1].trim(), harga: '', keterangan: [], thumb: '' };
+                  return;
+                }
+                if ((m = line.match(/^Harga\s*[:\-]\s*(.+)$/i))) {
+                  if (!currentProd) currentProd = { nama: '', harga: '', keterangan: [], thumb: '' };
+                  currentProd.harga = m[1].trim();
+                  return;
+                }
+                if ((m = line.match(/^(?:Keterangan|Detail|Deskripsi)\s*[:\-]\s*(.+)$/i))) {
+                  if (!currentProd) currentProd = { nama: '', harga: '', keterangan: [], thumb: '' };
+                  currentProd.keterangan.push(m[1].trim());
+                  return;
+                }
+
+                if (!currentProd) {
+                  currentProd = { nama: '', harga: '', keterangan: [], thumb: '' };
+                }
+
+                if (!currentProd.nama && !isPriceLine(line)) {
+                  currentProd.nama = line;
+                } else if (!currentProd.harga && isPriceLine(line)) {
+                  currentProd.harga = line;
+                } else {
+                  currentProd.keterangan.push(line);
+                }
+              }
+            }
+          });
+        });
+
+        pushCurrentProd();
+
+        const fallbackText = tokens.filter(function(t) { return t.type === 'text'; }).map(function(t) { return t.value; }).join('\n');
+        if (!namaToko) {
+          const mNama = fallbackText.match(/(?:Nama\s*Lapak|Nama\s*Toko)\s*[:\-]\s*([^\n]+)/i);
+          namaToko = mNama ? mNama[1].trim() : (entry.title ? entry.title.$t : 'Lapak Warga');
+        }
+        if (!deskripsi) {
+          const mDesc = fallbackText.match(/Deskripsi\s*[:\-]\s*([^\n]+)/i);
+          if (mDesc) deskripsi = mDesc[1].trim();
+        }
+        if (!alamat) {
+          const mAlamat = fallbackText.match(/Alamat\s*[:\-]\s*([^\n]+)/i);
+          alamat = mAlamat ? mAlamat[1].trim() : '-';
+        }
+        if (!waText) {
+          const mWa = fallbackText.match(/(?:No\.?\s*WhatsApp|Nomor\s*WhatsApp|No\.?\s*WA|WhatsApp|WA)\s*[:\-]\s*([^\n]+)/i);
+          if (mWa) waText = mWa[1].trim();
+        }
+
+        if (!thumbToko) {
+          const firstImg = doc.querySelector('img');
+          thumbToko = getImgSrc(firstImg);
+        }
+        if (!thumbToko && entry.media$thumbnail && entry.media$thumbnail.url) {
+          thumbToko = entry.media$thumbnail.url
+            .replace(/\/[swh]\d+(-[a-zA-Z0-9-]+)?\//gi, '/s1000/')
+            .replace(/\=[swh]\d+(-[a-zA-Z0-9-]+)?/gi, '=s1000');
+        }
+        if (!thumbToko) {
+          thumbToko = TRANSPARENT_PIXEL;
+        }
+
+        produkArray.forEach(function(p) {
+          if (!p.thumb || p.thumb === TRANSPARENT_PIXEL) {
+            p.thumb = thumbToko;
+          }
+        });
+
+        let kategoriArr = entry.category ? entry.category.map(function(c) { return c.term; }) : [];
+        if (kategoriArr.length === 0) {
+          if (katDariTeks && !katDariTeks.includes('Pilih')) {
+            kategoriArr = katDariTeks.split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+          } else {
+            kategoriArr = ['Umum'];
+          }
+        }
+
+        let waLink = waText ? waText.replace(/[^0-9]/g, '') : '';
+        if (waLink.startsWith('0')) waLink = '62' + waLink.substring(1);
+
+        return {
+          namaToko: namaToko,
+          kategoriArr: kategoriArr,
+          thumbToko: thumbToko,
+          alamat: alamat,
+          deskripsi: deskripsi,
+          melayaniItems: melayaniItems,
+          waText: waText,
+          waLink: waLink,
+          produkArray: produkArray
+        };
+      });
+      callback(mapped);
+    };
+    const s = document.createElement('script');
+    s.src = 'https://rt2-usahawarga.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=25&callback=' + cbName;
+    document.body.appendChild(s);
+  }
+
+  function renderPosterMediaOnly(list) {
+    const track = document.getElementById('rt2PosterMediaTrack');
+    if (!track) return;
+    if (!list || !list.length) {
+      track.innerHTML = '<div class="rt2-media-skeleton">Portal Warga RT 2</div>';
+      return;
+    }
+    track.innerHTML = list.map(function(item) {
+      const id = saveItem({
+        modalType: 'bareMedia',
+        isVideo: item.isVideo,
+        videoUrl: item.videoUrl,
+        thumb: item.thumb
+      });
+      return '<div class="rt2-media-only-item" onclick="rt2OpenItemModal(\'' + id + '\')">' +
+        '<img src="' + esc(item.thumb) + '" alt="' + esc(item.title) + '" loading="lazy" />' +
+        (item.isVideo ? '<div class="rt2-play-pill" title="Putar Video">▶</div>' : '') +
+      '</div>';
+    }).join('');
+  }
+
+  function buildAgendaCardHTML(ag) {
+    const hasilId = saveItem({
+      modalType: 'hasilAcara',
+      agendaData: ag
+    });
+    const thumbId = saveItem({
+      modalType: 'bareMedia',
+      isVideo: Boolean(ag.videoUrl),
+      videoUrl: ag.videoUrl,
+      thumb: ag.thumb
+    });
+    const st = computeAgendaStatusFromBlogText(ag.hariTgl, ag.pukul);
+
+    const waUrl = buildWhatsAppShareUrl(ag);
+    const calUrl = buildGoogleCalendarUrl(ag);
+
+    const thumbIconSvg = ag.isVideo
+      ? '<svg viewBox="0 0 24 24" width="11" height="11"><polygon points="8 5 19 12 8 19 8 5" fill="#fff" stroke="none"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="11" height="11"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>';
+
+    return '<article class="rt2-ag-card">' +
+      '<div class="rt2-ag-top-meta">' +
+        '<span class="rt2-ag-cat-pill">' + esc(ag.category) + '</span>' +
+        '<span class="rt2-status-badge ' + st.cls + '">' +
+          st.iconHtml +
+          '<span>' + st.label + '</span>' +
+        '</span>' +
+      '</div>' +
+
+      '<div class="rt2-ag-body-pad">' +
+        '<div class="rt2-ag-head-row">' +
+          '<div class="rt2-ag-thumb-box ' + (ag.isVideo ? 'has-video' : '') + '" onclick="rt2OpenItemModal(\'' + thumbId + '\')" title="' + (ag.isVideo ? 'Klik untuk putar video' : 'Klik untuk perbesar') + '">' +
+            '<img src="' + esc(ag.thumb) + '" alt="' + esc(ag.title) + '" />' +
+            '<span class="rt2-thumb-icon-badge ' + (ag.isVideo ? 'video-badge' : '') + '">' + thumbIconSvg + '</span>' +
+          '</div>' +
+          '<h3 class="rt2-ag-title-main">' + esc(ag.title) + '</h3>' +
+        '</div>' +
+
+        '<div class="rt2-ag-rows-list">' +
+          '<div class="rt2-ag-row-item tinted"><span class="rt2-ag-lbl">Hari/Tgl.</span><span class="rt2-ag-col">:</span><span class="rt2-ag-val highlight-bold">' + esc(ag.hariTgl) + '</span></div>' +
+          '<div class="rt2-ag-row-item"><span class="rt2-ag-lbl">Tempat</span><span class="rt2-ag-col">:</span><span class="rt2-ag-val highlight-bold">' + esc(ag.tempat) + '</span></div>' +
+          '<div class="rt2-ag-row-item tinted"><span class="rt2-ag-lbl">Pukul</span><span class="rt2-ag-col">:</span><span class="rt2-ag-val">' + esc(ag.pukul) + '</span></div>' +
+          '<div class="rt2-ag-row-item"><span class="rt2-ag-lbl">Acara</span><span class="rt2-ag-col">:</span><span class="rt2-ag-val">' + formatMultilineField(ag.acara) + '</span></div>' +
+          '<div class="rt2-ag-row-item tinted"><span class="rt2-ag-lbl">Catatan</span><span class="rt2-ag-col">:</span><span class="rt2-ag-val">' + esc(ag.catatan) + '</span></div>' +
+        '</div>' +
+
+        '<div class="rt2-ag-btn-grid">' +
+          '<a class="rt2-btn-wa-pill" href="' + waUrl + '" target="_blank" rel="noopener">' +
+            '<svg viewBox="0 0 24 24" width="12" height="12"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.66-.61-2.92-1.26-4.82-4.21-4.97-4.4-.15-.19-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.78-.36.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>' +
+            '<span>WhatsApp</span>' +
+          '</a>' +
+          '<a class="rt2-btn-cal-pill" href="' + calUrl + '" target="_blank" rel="noopener" title="Simpan jadwal ke Google Calendar">' +
+            '<svg viewBox="0 0 24 24" width="12" height="12"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' +
+            '<span>Kalender</span>' +
+          '</a>' +
+          '<button class="rt2-btn-hasil-pill" type="button" onclick="event.stopPropagation(); rt2OpenItemModal(\'' + hasilId + '\')">' +
+            '<svg viewBox="0 0 24 24" width="12" height="12"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>' +
+            '<span>Kegiatan</span>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderAgendaCards4(allList) {
+    window.RT2_STORE.informasiAll = allList;
+    const grid = document.getElementById('rt2AgendaGrid');
+    if (!grid) return;
+    if (!allList || !allList.length) {
+      grid.innerHTML = '<div class="rt2-empty-state">Belum ada agenda kegiatan warga.</div>';
+      return;
+    }
+    const top4 = allList.slice(0, 4);
+    grid.innerHTML = top4.map(buildAgendaCardHTML).join('');
+  }
+
+  function renderBeritaCards(list) {
+    const el = document.getElementById('rt2BeritaTrack');
+    if (!el) return;
+    if (!list || !list.length) {
+      el.innerHTML = '<div class="rt2-empty-state">Belum ada berita warga.</div>';
+      return;
+    }
+    el.innerHTML = list.map(function(b) {
+      const cleanBody = stripDuplicateMediaAndLinks(b.content);
+      const temp = document.createElement('div');
+      temp.innerHTML = cleanBody;
+      const excerpt = (temp.textContent || '').trim().slice(0, 100) + '...';
+      const hasEmbeddedVideoInBody = /<(?:iframe|video)\b/i.test(cleanBody);
+
+      const id = saveItem({
+        modalType: 'article',
+        title: b.title,
+        thumb: b.thumb,
+        isVideo: b.isVideo,
+        videoUrl: b.videoUrl,
+        hasEmbeddedVideoInBody: hasEmbeddedVideoInBody,
+        content: cleanBody
+      });
+
+      return '<article class="rt2-berita-med-card" onclick="rt2OpenItemModal(\'' + id + '\')">' +
+        '<div class="rt2-berita-thumb-wrap">' +
+          '<img src="' + esc(b.thumb) + '" alt="' + esc(b.title) + '" loading="lazy" />' +
+          (b.isVideo ? '<div class="rt2-play-pill" title="Putar Video">▶</div>' : '') +
+        '</div>' +
+        '<div class="rt2-berita-med-body">' +
+          '<h3 class="rt2-berita-title-13pt">' + esc(b.title) + '</h3>' +
+          '<p class="rt2-berita-excerpt-sm">' + esc(excerpt) + '</p>' +
+          '<span class="rt2-btn-selengkapnya">' +
+            '<span>' + (b.isVideo ? 'Putar &amp; Baca' : 'Selengkapnya') + '</span>' +
+            '<span>→</span>' +
+          '</span>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function renderLapakWithFilter(allLapak, selectedCat, triggerZoom) {
+    window.RT2_STORE.lapakAll = allLapak || [];
+    window.RT2_STORE.activeLapakCat = selectedCat || 'Semua';
+
+    const track = document.getElementById('rt2LapakTrack');
+    if (!track) return;
+    if (!allLapak || !allLapak.length) {
+      track.innerHTML = '<div class="rt2-empty-state">Belum ada data lapak warga.</div>';
+      return;
+    }
+
+    const categories = ['Semua'];
+    allLapak.forEach(function(item) {
+      (item.kategoriArr || ['Umum']).forEach(function(c) {
+        if (categories.indexOf(c) === -1) categories.push(c);
+      });
+    });
+
+    const filterBar = document.getElementById('rt2LapakFilterBar');
+    if (filterBar) {
+      filterBar.innerHTML = categories.map(function(cat) {
+        const count = cat === 'Semua'
+          ? allLapak.length
+          : allLapak.filter(function(s) { return (s.kategoriArr || []).indexOf(cat) !== -1; }).length;
+        const activeCls = (cat === window.RT2_STORE.activeLapakCat) ? 'active' : '';
+        return '<button class="rt2-filter-pill ' + activeCls + '" type="button" onclick="rt2FilterLapak(\'' + cat.replace(/'/g, "\\'") + '\')">' + esc(cat) + ' (' + count + ')</button>';
+      }).join('');
+    }
+
+    const filtered = (window.RT2_STORE.activeLapakCat === 'Semua')
+      ? allLapak
+      : allLapak.filter(function(item) { return (item.kategoriArr || []).indexOf(window.RT2_STORE.activeLapakCat) !== -1; });
+
+    track.scrollLeft = 0;
+    track.innerHTML = filtered.map(function(l, idx) {
+      const id = saveItem({
+        modalType: 'lapakDetail',
+        lapakData: l
+      });
+      const badgeHTML = (l.kategoriArr || []).map(function(k) { return '<span class="rt2-lpk-badge-chip">' + esc(k) + '</span>'; }).join('');
+      const animClass = triggerZoom ? 'zoom-anim' : '';
+      const delayStyle = triggerZoom ? ('style="animation-delay:' + (idx * 45) + 'ms;"') : '';
+      return '<article class="rt2-lpk-card-item ' + animClass + '" ' + delayStyle + ' onclick="rt2OpenItemModal(\'' + id + '\')">' +
+        '<div class="rt2-lpk-thumb-box">' +
+          '<div class="rt2-lpk-badges-top">' + badgeHTML + '</div>' +
+          '<img src="' + esc(l.thumbToko) + '" alt="' + esc(l.namaToko) + '" loading="lazy" />' +
+        '</div>' +
+        '<div class="rt2-lpk-card-body">' +
+          '<h3 class="rt2-lpk-card-title">' + esc(l.namaToko) + '</h3>' +
+          (l.deskripsi ? '<p class="rt2-lpk-card-desc">' + esc(l.deskripsi) + '</p>' : '') +
+          '<div class="rt2-lpk-card-loc">' + svgMap + ' <span>' + esc(l.alamat) + '</span></div>' +
+          (l.waText ? '<div class="rt2-lpk-card-wa">' + svgWa + ' <span>' + esc(l.waText) + '</span></div>' : '') +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  window.rt2FilterLapak = function(cat) {
+    renderLapakWithFilter(window.RT2_STORE.lapakAll, cat, true);
+  };
+
+  /* Modal Level 2: Zoom Foto Toko & Lightbox Produk Lengkap */
+  window.rt2OpenLapakZoomFull = function(src) {
+    if (!lpkZoomLayer || !lpkZoomInner) return;
+    ensurePortalLayers();
+    lpkZoomInner.innerHTML =
+      '<span class="rt2-lpk-zoom-close" onclick="rt2CloseLapakZoom(event)" title="Tutup">&times;</span>' +
+      '<img src="' + esc(src) + '" class="rt2-lpk-zoom-full" alt="Foto Lapak" />';
+    lpkZoomLayer.style.display = 'flex';
+    requestAnimationFrame(function() { lpkZoomLayer.classList.add('show'); });
+  };
+
+  window.rt2OpenLapakZoomProduk = function(prod, store) {
+    if (!lpkZoomLayer || !lpkZoomInner) return;
+    ensurePortalLayers();
+
+    const priceHtml = prod.harga && prod.harga.trim() !== ''
+      ? '<div class="rt2-lpk-zoom-price">' + svgWallet + '<span>' + esc(prod.harga) + '</span></div>'
+      : '';
+
+    const noteHtml = prod.keterangan && prod.keterangan.trim() !== ''
+      ? '<div class="rt2-lpk-zoom-desc">' + esc(prod.keterangan) + '</div>'
+      : '';
+
+    const waMsg = encodeURIComponent('Halo ' + store.namaToko + ', saya ingin menanyakan produk *' + prod.nama + '*' + (prod.harga ? ' (' + prod.harga + ')' : '') + '.');
+    const waBtnHtml = store.waLink
+      ? '<a href="https://wa.me/' + esc(store.waLink) + '?text=' + waMsg + '" target="_blank" rel="noopener" class="rt2-lpk-zoom-wa">' + svgWa + '<span>Hubungi Penjual</span></a>'
+      : '';
+
+    lpkZoomInner.innerHTML =
+      '<div class="rt2-lpk-zoom-card" onclick="event.stopPropagation()">' +
+        '<span class="rt2-lpk-zoom-close" onclick="rt2CloseLapakZoom(event)" title="Tutup">&times;</span>' +
+        '<div class="rt2-lpk-zoom-img-side">' +
+          '<img src="' + esc(prod.thumb) + '" alt="' + esc(prod.nama) + '" />' +
+        '</div>' +
+        '<div class="rt2-lpk-zoom-info">' +
+          '<div class="rt2-lpk-zoom-store-tag">' + esc(store.namaToko) + '</div>' +
+          '<h4 class="rt2-lpk-zoom-title">' + esc(prod.nama) + '</h4>' +
+          priceHtml +
+          noteHtml +
+          waBtnHtml +
+        '</div>' +
+      '</div>';
+
+    lpkZoomLayer.style.display = 'flex';
+    requestAnimationFrame(function() { lpkZoomLayer.classList.add('show'); });
+  };
+
+  window.rt2CloseLapakZoom = function(e) {
+    if (e) e.stopPropagation();
+    if (!lpkZoomLayer) return;
+    lpkZoomLayer.classList.remove('show');
+    lpkZoomLayer.style.display = 'none';
+    if (lpkZoomInner) lpkZoomInner.innerHTML = '';
+  };
+
+  if (lpkZoomLayer) lpkZoomLayer.addEventListener('click', window.rt2CloseLapakZoom);
+  if (lpkZoomInner) lpkZoomInner.addEventListener('click', function(e) { e.stopPropagation(); });
+
+  /* =========================================================================
+     HANDLER MODAL POPUP UNIVERSAL (LEVEL 1)
+     ========================================================================= */
+  window.rt2OpenItemModal = function(id) {
+    const item = window.RT2_STORE.itemsMap[id];
+    if (!item || !modalOverlay) return;
+
+    ensurePortalLayers();
+
+    const winEl = document.getElementById('rt2ModalWindow');
+    const bodyEl = document.getElementById('rt2ModalScrollBody');
+    if (!winEl || !bodyEl) return;
+    winEl.classList.remove('media-bare');
+
+    if (item.modalType === 'bareMedia') {
+      winEl.classList.add('media-bare');
+      if (item.isVideo && item.videoUrl) {
+        bodyEl.innerHTML = '<div class="rt2-bare-video">' + buildVideoPlayerHTML(item.videoUrl, true) + '</div>';
+      } else {
+        bodyEl.innerHTML = '<img class="rt2-bare-img" src="' + esc(item.thumb) + '" alt="" />';
+      }
+    }
+    else if (item.modalType === 'lapakDetail') {
+      const l = item.lapakData;
+      const badgeHTML = (l.kategoriArr || []).map(function(k) { return '<span class="rt2-lpk-badge-chip">' + esc(k) + '</span>'; }).join('');
+      const waBtnHtml = l.waText
+        ? '<a href="https://wa.me/' + esc(l.waLink) + '" target="_blank" rel="noopener" class="rt2-lpk-wa-btn">' + svgWa + '<span>' + esc(l.waText) + '</span></a>'
+        : '';
+
+      const melayaniHTML = (l.melayaniItems && l.melayaniItems.length > 0)
+        ? '<div class="rt2-lpk-melayani-card">' +
+            '<h4 class="rt2-lpk-melayani-head">' + svgCheckList + '<span>Melayani:</span></h4>' +
+            '<ul class="rt2-lpk-melayani-list">' +
+              l.melayaniItems.map(function(mItem) { return '<li>' + esc(mItem) + '</li>'; }).join('') +
+            '</ul>' +
+          '</div>'
+        : '';
+
+      const thumbSectionHtml = (l.thumbToko && l.thumbToko !== TRANSPARENT_PIXEL)
+        ? '<div class="rt2-lpk-modal-thumb-wrap" id="rt2LpkModalThumbWrap">' +
+            '<img src="' + esc(l.thumbToko) + '" class="rt2-lpk-modal-thumb" alt="' + esc(l.namaToko) + '" />' +
+            '<span class="rt2-lpk-zoom-hint">Klik foto untuk memperbesar</span>' +
+          '</div>'
+        : '';
+
+      bodyEl.innerHTML =
+        thumbSectionHtml +
+        '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px;">' + badgeHTML + '</div>' +
+        '<h2 class="rt2-lpk-card-title" style="font-size:1rem;-webkit-line-clamp:unset;">' + esc(l.namaToko) + '</h2>' +
+        (l.deskripsi ? '<div class="rt2-lpk-modal-desc">' + esc(l.deskripsi) + '</div>' : '') +
+        '<div class="rt2-lpk-card-loc" style="margin-top:2px;">' + svgMap + ' <span>' + esc(l.alamat) + '</span></div>' +
+        waBtnHtml +
+        melayaniHTML +
+        '<div class="rt2-lpk-etalase-sec">' +
+          '<div class="rt2-lpk-etalase-head">' +
+            '<h3 class="rt2-lpk-etalase-title">Etalase Produk</h3>' +
+            (l.produkArray && l.produkArray.length > 0 ? '<span class="rt2-lpk-etalase-count">' + l.produkArray.length + ' Item</span>' : '') +
+          '</div>' +
+          '<div class="rt2-lpk-prod-grid" id="rt2LpkModalProdGrid"></div>' +
+        '</div>';
+
+      const thumbWrap = document.getElementById('rt2LpkModalThumbWrap');
+      if (thumbWrap) {
+        thumbWrap.addEventListener('click', function(e) {
+          e.stopPropagation();
+          window.rt2OpenLapakZoomFull(l.thumbToko);
+        });
+      }
+
+      const prodGrid = document.getElementById('rt2LpkModalProdGrid');
+      if (prodGrid) {
+        if (!l.produkArray || l.produkArray.length === 0) {
+          prodGrid.innerHTML = '<div style="font-size:0.74rem;color:var(--text-muted);grid-column:span 2;padding:6px 0;">Belum ada etalase produk.</div>';
+        } else {
+          l.produkArray.forEach(function(p) {
+            const pCard = document.createElement('div');
+            pCard.className = 'rt2-lpk-prod-card';
+            pCard.innerHTML =
+              '<div class="rt2-lpk-prod-thumb-box">' +
+                '<img src="' + esc(p.thumb) + '" loading="lazy" alt="' + esc(p.nama) + '" />' +
+              '</div>' +
+              '<div class="rt2-lpk-prod-body">' +
+                '<h4 class="rt2-lpk-prod-name">' + esc(p.nama) + '</h4>' +
+                (p.keterangan ? '<div class="rt2-lpk-prod-note">' + esc(p.keterangan) + '</div>' : '') +
+                (p.harga ? '<div class="rt2-lpk-prod-price">' + svgWallet + '<span>' + esc(p.harga) + '</span></div>' : '') +
+              '</div>';
+            pCard.addEventListener('click', function(e) {
+              e.stopPropagation();
+              window.rt2OpenLapakZoomProduk(p, l);
+            });
+            prodGrid.appendChild(pCard);
+          });
+        }
+      }
+    }
+    else if (item.modalType === 'hasilAcara') {
+      const ag = item.agendaData || item;
+      const validPhotos = (ag.photos || []).filter(function(src) {
+        return src && src !== TRANSPARENT_PIXEL;
+      });
+      const photosHtml = validPhotos.length > 0
+        ? '<div class="rt2-doc-static-grid">' + validPhotos.map(function(src) {
+            return '<img src="' + esc(src) + '" alt="Dokumentasi" />';
+          }).join('') + '</div>'
+        : (!ag.videoUrl ? '<div class="rt2-hasil-direct-text">' + esc(ag.dokumentasiText || 'Belum ada foto dokumentasi kegiatan.') + '</div>' : '');
+
+      const videoHtml = ag.videoUrl
+        ? '<div class="rt2-doc-video">' + buildVideoPlayerHTML(ag.videoUrl, false) + '</div>'
+        : '';
+
+      bodyEl.innerHTML =
+        '<div class="rt2-hasil-direct-wrap">' +
+          '<div class="rt2-hasil-section-box">' +
+            '<div class="rt2-hasil-direct-header">' + esc(ag.title || 'Detail Kegiatan') + '</div>' +
+            '<div class="rt2-hasil-direct-date">' + esc(ag.hariTgl || '-') + '</div>' +
+            '<div class="rt2-hasil-direct-place">' + esc(ag.tempat || '-') + '</div>' +
+          '</div>' +
+
+          '<div class="rt2-hasil-section-box white-box">' +
+            '<div class="rt2-hasil-direct-label">Hasil Kegiatan</div>' +
+            '<div class="rt2-hasil-direct-text">' + formatMultilineField(ag.hasilKegiatan) + '</div>' +
+          '</div>' +
+
+          '<div class="rt2-hasil-section-box white-box">' +
+            '<div class="rt2-hasil-direct-label">Dokumentasi</div>' +
+            photosHtml +
+            videoHtml +
+          '</div>' +
+        '</div>';
+    }
+    else if (item.modalType === 'article') {
+      let heroMedia = '';
+      if (item.isVideo && item.videoUrl && !item.hasEmbeddedVideoInBody) {
+        heroMedia = '<div class="rt2-doc-video" style="margin-top:0;margin-bottom:10px;">' + buildVideoPlayerHTML(item.videoUrl, false) + '</div>';
+      } else if (!item.hasEmbeddedVideoInBody && item.thumb && item.thumb !== TRANSPARENT_PIXEL) {
+        heroMedia = '<img class="rt2-article-hero-img" src="' + esc(item.thumb) + '" alt="" />';
+      }
+
+      bodyEl.innerHTML =
+        heroMedia +
+        '<div class="rt2-article-content-area">' +
+          '<h2 class="rt2-article-big-title">' + esc(item.title) + '</h2>' +
+          '<div class="rt2-article-body-text">' + (item.content || '') + '</div>' +
+        '</div>';
+    }
+    else if (item.modalType === 'agendaCardDetail') {
+      bodyEl.innerHTML = '<div style="padding-top:6px;">' + buildAgendaCardHTML(item.agendaData) + '</div>';
+    }
+
+    modalOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.rt2OpenArsipInformasiModal = function() {
+    if (!modalOverlay) return;
+    ensurePortalLayers();
+
+    const winEl = document.getElementById('rt2ModalWindow');
+    const bodyEl = document.getElementById('rt2ModalScrollBody');
+    if (!winEl || !bodyEl) return;
+    winEl.classList.remove('media-bare');
+
+    const all = window.RT2_STORE.informasiAll || [];
+    bodyEl.innerHTML = '<div class="rt2-archive-simple-list">' + all.map(function(ag) {
+      const cardModalId = saveItem({ modalType: 'agendaCardDetail', agendaData: ag });
+      return '<div class="rt2-archive-simple-row" onclick="rt2OpenItemModal(\'' + cardModalId + '\')">' +
+        '<img src="' + esc(ag.thumb) + '" alt="' + esc(ag.title) + '" />' +
+        '<div>' +
+          '<div class="rt2-archive-simple-title">' + esc(ag.title) + '</div>' +
+          '<div class="rt2-archive-simple-date">' + esc(ag.hariTgl || '-') + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('') + '</div>';
+
+    modalOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.rt2CloseModal = function() {
+    if (!modalOverlay) return;
+    modalOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+    const bodyEl = document.getElementById('rt2ModalScrollBody');
+    if (bodyEl) {
+      bodyEl.querySelectorAll('video').forEach(function(v) { v.pause(); });
+      bodyEl.innerHTML = '';
+    }
+  };
+
+  window.rt2BackdropClose = function(e) {
+    if (!e.target.closest('.rt2-bare-img, .rt2-bare-video, .rt2-modal-window:not(.media-bare)')) {
+      window.rt2CloseModal();
+    }
+  };
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      if (lpkZoomLayer && lpkZoomLayer.classList.contains('show')) {
+        window.rt2CloseLapakZoom();
+      } else {
+        window.rt2CloseModal();
+      }
+    }
+  });
+
+  updateWaktuKotakSaldo();
+  setInterval(updateWaktuKotakSaldo, 15000);
+  loadSaldoI11();
+  loadRondaNotification();
+  initAutoLocationWeather(false);
+
+  // 1. Slider dari posting label "poster"
+  fetchBloggerLabel('poster', 'Poster', 15, function(entries) {
+    const mapped = entries.map(function(entry) {
+      const media = extractEntryMedia(entry, TRANSPARENT_PIXEL);
+      return {
+        title: entry.title.$t,
+        thumb: media.thumb,
+        isVideo: media.isVideo,
+        videoUrl: media.videoUrl
+      };
+    });
+    renderPosterMediaOnly(mapped);
+  });
+
+  // 2. KEGIATAN WARGA TLOGO, TAMANTIRTO dari posting label "kegiatan"
+  fetchBloggerLabel('kegiatan', 'Kegiatan', 50, function(entries) {
+    renderAgendaCards4(entries.map(parseBloggerEntryToAgenda));
+  });
+
+  // 3. BERITA & INTERMEZO dari posting label "berita"
+  fetchBloggerLabel('berita', 'Berita', 16, function(entries) {
+    renderBeritaCards(entries.map(function(entry) {
+      const media = extractEntryMedia(entry, TRANSPARENT_PIXEL);
+      return {
+        title: entry.title.$t,
+        thumb: media.thumb,
+        isVideo: media.isVideo,
+        videoUrl: media.videoUrl,
+        content: media.html
+      };
+    }));
+  });
+
+  loadExternalLapakFeed(function(data) {
+    renderLapakWithFilter(data, 'Semua', false);
+  });
+})();
+//]]>
+</script>
